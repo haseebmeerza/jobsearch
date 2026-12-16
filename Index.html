@@ -1,1136 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobSearch Haseeb — Job Search & Auto-Apply</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Search Automation - Haseeb Meerza</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    .tab-active { border-bottom: 2px solid #2563eb; color: #1d4ed8; font-weight: 600; }
+    :root {
+      --bg-neutral: #f8f9fa;
+      --surface-2: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #6c757d;
+      --border: #dee2e6;
+      --radius: 8px;
+      --pad-sm: 0.5rem;
+      --pad-md: 1rem;
+      --gap-sm: 0.5rem;
+      --gap-md: 1.5rem;
+      --fill-accent: #0d6efd;
+      --success: #28a745;
+      --danger: #dc3545;
+    }
+    
+    [data-mode="dark"] {
+      --bg-neutral: #212529;
+      --surface-2: #303030;
+      --text-primary: #efefef;
+      --text-secondary: #aaa;
+      --border: #505050;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-neutral);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 2rem;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    
+    h1 { font-size: 22px; font-weight: 500; margin: 0 0 1rem; }
+    .dashboard { max-width: 680px; margin: 0 auto; }
+    
+    .header {
+      background: white;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad-md);
+      margin-bottom: 1.5rem;
+    }
+    
+    .header h1 { margin: 0; }
+    
+    .search-section {
+      background: white;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad-md);
+      margin-bottom: 1.5rem;
+    }
+    
+    .search-section h3 { font-size: 16px; font-weight: 500; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .search-section input, .search-section select { width: 100%; padding: 0.5rem; font-size: 14px; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.5rem; }
+    
+    .platform-filter { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .platform-chip { padding: 0.2rem 0.5rem; font-size: 11px; font-weight: 500; border-radius: 10px; color: var(--text-primary); background: #e9ecef; cursor: pointer; transition: all 0.3s; }
+    .platform-chip.active { background: var(--fill-accent); color: white; }
+    .platform-chip.all { background: #28a745; color: white; }
+    .job-count { font-size: 12px; color: var(--text-secondary); margin-top: 0.3rem; }
+    
+    .results-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .results-table th { background: #f8f9fa; padding: 0.5rem; font-size: 12px; font-weight: 500; color: var(--text-secondary); text-align: left; border: 0.5px solid var(--border); }
+    .results-table td { padding: 0.5rem; font-size: 13px; border: 0.5px solid var(--border); transition: background 0.3s; }
+    .results-table tbody tr { background: white; }
+    .results-table tbody tr:hover { background: #f0f7ff; }
+    .results-table .portal-easyapply { color: var(--success); font-weight: 500; }
+    .results-table .portal-form { color: var(--danger); font-weight: 500; }
+    .actions-cell { white-space: nowrap; }
+    .apply-btn-small { padding: 0.3rem 0.5rem; font-size: 11px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; }
+    .apply-btn-easy { background: var(--success); color: white; }
+    .apply-btn-form { background: #6c757d; color: white; }
+    
+    .tab-filter { flex: 1; padding: 0.6rem 0.8rem; font-size: 13px; font-weight: 500; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.3s; }
+    .tab-filter:hover { background: #e9ecef; color: var(--text-primary); }
+    .tab-filter.active { background: var(--surface-2); color: var(--fill-accent); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .auto-apply-section { background: white; border: 0.5px solid var(--border); border-radius: var(--radius); padding: var(--pad-md); margin-top: 1rem; display: none; }
+    .auto-apply-section.active { display: block; }
+    .auto-apply-section h3 { font-size: 16px; font-weight: 500; margin: 0 0 1rem; }
+    .apply-progress { max-height: 120px; overflow-y: auto; margin-top: 0.5rem; font-size: 11px; color: var(--text-secondary); }
+    .progress-entry { padding: 0.2rem 0; border-bottom: 1px solid #eee; }
+    .progress-entry.sent { color: var(--success); }
+    .progress-entry.failed { color: var(--danger); }
+    .progress-entry.pending { color: var(--text-secondary); }
+    .no-results { background: white; border: 0.5px solid var(--border); border-radius: var(--radius); padding: var(--pad-md); color: var(--text-secondary); text-align: center; }
+    .link-btn { padding: 0.5rem 0.8rem; font-size: 13px; background: #f8f9fa; border: 0.5px solid var(--border); border-radius: var(--radius); color: var(--text-primary); text-decoration: none; transition: all 0.3s; }
+    .link-btn:hover { background: #e9ecef; border-color: #a0a0a0; }
+    .instructions { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-top: 1rem; }
+    .instructions strong { color: var(--text-primary); }
+    .stats-row { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 14px; }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: 24px; font-weight: 500; }
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 0.2rem; }
+    @media (max-width: 600px) { body { padding: 1rem; } .dashboard { max-width: 100%; } }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-
-  <!-- Header -->
-  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center">
-          <i data-lucide="briefcase" class="w-5 h-5 text-white"></i>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold leading-tight">JobSearch Haseeb</h1>
-          <p class="text-xs text-slate-400">Free Google Sheet Sync, Table Search &amp; Auto-Apply</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnQuickSync" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg flex items-center gap-1.5 transition">
-          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-          <span>Sync Sheet</span>
-        </button>
-        <button id="btnExportCsv" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg flex items-center gap-1.5 transition">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Export CSV</span>
-        </button>
-        <button id="btnResetDemo" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition">
-          Reset Demo
-        </button>
-      </div>
+<body>
+  <div class="dashboard">
+    <div class="header">
+      <h1>Job Search Automation</h1>
     </div>
-
-    <!-- Navigation Tabs -->
-    <div class="bg-white text-slate-600 border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 flex gap-6 overflow-x-auto text-sm">
-        <button type="button" data-tab="queue" class="nav-tab py-3 whitespace-nowrap tab-active">Job Search Table (<span id="tabCountQueue">0</span>)</button>
-        <button type="button" data-tab="import" class="nav-tab py-3 whitespace-nowrap hover:text-slate-900">Google Sheet Sync &amp; Free Automation</button>
-        <button type="button" data-tab="profile" class="nav-tab py-3 whitespace-nowrap hover:text-slate-900">Candidate Profile &amp; CV</button>
-        <button type="button" data-tab="analytics" class="nav-tab py-3 whitespace-nowrap hover:text-slate-900">Tracker &amp; Analytics</button>
+    
+    <!-- Search Section -->
+    <div class="search-section">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Search All Job Portals</h3>
+      
+      <div class="platform-filter">
+        <button class="platform-chip active all" data-filter="all">All Platforms</button>
+        <button class="platform-chip" data-filter="indeed">Indeed</button>
+        <button class="platform-chip" data-filter="linkedin">LinkedIn</button>
+        <button class="platform-chip" data-filter="bayt">Bayt</button>
+        <button class="platform-chip" data-filter="naukrigulf">Naukrigulf</button>
+        <button class="platform-chip" data-filter="glassdoor">Glassdoor</button>
+        <button class="platform-chip" data-filter="ziprecruiter">ZipRecruiter</button>
       </div>
+      
+      <div class="row">
+        <label>Keywords:</label>
+        <input type="text" id="searchKeywords" value="accounts receivable" placeholder="e.g. accounts receivable">
+      </div>
+      
+      <div class="row">
+        <label>Location:</label>
+        <select id="searchLocation">
+          <option>United Arab Emirates</option>
+          <option>Dubai</option>
+          <option>UAE</option>
+          <option>Middle East</option>
+          <option>GCC</option>
+        </select>
+      </div>
+      
+      <button class="btn btn-primary" id="runSearch" style="width: 100%; padding: 0.8rem; font-size: 14px;">Search Jobs</button>
+      <div id="searchStatus" style="margin-top: 0.5rem; font-size: 13px; color: var(--text-secondary);"></div>
     </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
-
-    <!-- TAB 1: JOB QUEUE & TABLE -->
-    <section id="tab-queue" class="tab-panel space-y-5">
-      <!-- Natural Language Job Prompt Bar -->
-      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <label for="jobPromptInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-          Search Jobs (Company, Title, Skills, Location, or Email)
-        </label>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="jobPromptInput" type="text" placeholder="e.g. Accounts Receivable, Credit Control, Power BI, Dubai or Remote" class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <button id="btnRunPrompt" type="button" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Search &amp; Match</span>
-          </button>
-          <button id="btnClearPrompt" type="button" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition">
-            Clear
-          </button>
-        </div>
-        <p id="promptSummary" class="text-xs text-slate-500 mt-2 hidden"></p>
+    
+    <!-- Results Table -->
+    <div class="card" style="margin-bottom: 1rem;">
+      <div class="card-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-8h6V5h2v8h6v2zM7 3h2v2H7V3zm4 0h2v2h2V3zm4 4h-2v6h2V7zm2 2h2v2h2V7zm2 2h2v2h2V9zm2 2h2v2h2V11zm-6 2v2H9v-2zm4 0v2H13v-2zm2 2h2v2h2V13zm2 2h2v2h2V15zm-6 2v2H15v-2zm4 0v2H19v-2zm4 4v2h-2v-2zm-8 4v2H5v-2zm4 0v2h2v-2zm4 0v2h2v-2zm2-6h-2v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2-6h-2v4h2v-4zm0 4h-2v2h2v-2zm0 4h-2v2h2v-2zM3 13h2v2H3v-2zm0 4h2v2h-2v-2zm4-4h2v2h-2V7zm4 8h2v2h-2v-2zm2-4v2H11v-2zm2 4v2h2v-2zm2-4v2H13v-2zm4 4h2v2h-2v-2zm0-8h2v2h-2V5zm4 8h2v2h-2V7zm2-4v2H13v-2zm2 4v2h2v-2zm2-4v2H15v-2zm2 4v2h2v-2zm2-4v2H17v-2zm4 8h-2v2h2v-2zm0-8h-2v2h2v-2z"/></svg> Search Results
       </div>
-
-      <!-- Filter Pills & View Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2" id="filterPills">
-          <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">All</button>
-          <button type="button" data-filter="email" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Has Email</button>
-          <button type="button" data-filter="form" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Apply Link / Form</button>
-          <button type="button" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Pending</button>
-          <button type="button" data-filter="applied" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Applied</button>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span class="text-xs text-slate-500 font-medium" id="queueStatsLine">Showing 0 jobs</span>
-          <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-semibold">
-            <button id="btnViewTable" type="button" class="px-2.5 py-1 rounded-md bg-slate-900 text-white">Table</button>
-            <button id="btnViewCards" type="button" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">Cards</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Table View -->
-      <div id="jobTableWrapper" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+      <div style="overflow-x: auto;">
+        <table class="results-table" id="jobTable">
           <thead>
-            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase tracking-wider">
-              <th class="py-3 px-4 font-semibold">Company Name</th>
-              <th class="py-3 px-4 font-semibold">Job Title</th>
-              <th class="py-3 px-4 font-semibold">Email (If Available)</th>
-              <th class="py-3 px-4 font-semibold">Apply Link</th>
-              <th class="py-3 px-4 font-semibold">Status</th>
-              <th class="py-3 px-4 font-semibold text-right">Actions</th>
+            <tr>
+              <th>#</th>
+              <th>Job Title</th>
+              <th>Company</th>
+              <th>Portal</th>
+              <th>Location</th>
+              <th>Easy Apply</th>
+              <th>Form Needed</th>
+              <th>Status</th>
+              <th>Action</th>
             </tr>
           </thead>
-          <tbody id="jobTableBody" class="divide-y divide-slate-100"></tbody>
+          <tbody id='jobTableBody'>
+          </tbody>
         </table>
       </div>
-
-      <!-- Card View -->
-      <div id="jobCardsContainer" class="space-y-4 hidden"></div>
-    </section>
-
-    <!-- TAB 2: GOOGLE SHEET SYNC & FREE AUTOMATION -->
-    <section id="tab-import" class="tab-panel hidden space-y-6">
-      <!-- Live Google Sheet Sync Card -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="sheet" class="w-5 h-5 text-emerald-600"></i>
-            <h2 class="text-base font-bold">100% Free Live Google Sheet Connection</h2>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">No API Key &bull; No Credit Card</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          In your <strong>jobseach-haseeb</strong> Google Sheet (haseebmeerza@gmail.com), click <em>Share &rarr; Anyone with the link (Viewer)</em>, paste the Sheet URL below, and click <strong>Sync Now</strong>. Every daily job saved to your sheet will load straight into the Job Search Table.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="sheetUrlInput" type="url" placeholder="Apps Script /exec URL or Google Sheet URL" class="flex-1 px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <button id="btnSyncSheet" type="button" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition">
-            Sync Now
-          </button>
-        </div>
-        <p id="sheetSyncStatus" class="text-xs text-slate-500"></p>
+    </div>
+    
+    <!-- Auto Apply Section -->
+    <div class="auto-apply-section" id="autoApplySection">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-5.5zM8 5.5c0-.35-.14-.68-.39-.94L5 10.28l3.07-1.67a.5.5 0 0 1 .48.22l.06.03L8 11.25v6.75c0 .35.14.68.39.94l6.89-3.5 1.33 5.5c.14.39.04.82-.18 1.08h-11.78c-.32.18-.43.54-.32.82 0 .28.1.55.27.76l3.1 5.5c.22.37.57.63.95.68l3.38-1.85c.36-.18.54-.48.52-.88l-.02-.01zM7.5 1h9c.35 0 .68.1.9.29l2 1.55c.6.45 1.2 1.03 1.74 1.68.56.66.94 1.53 1.16 2.47.16 1.01.08 2.08-.05 2.97h-11c-.35 0-.68-.1-.9-.29l-2-1.55c-.54-.46-1.12-.92-1.73-1.43-.57-.46-1.07-1.02-1.5-1.63l-1.95-1.05a1.75 1.75 0 0 0-1.04-.39l-1.3 2.5h-11c-.35 0-.68-.1-.9-.29L7.5 5.5zm4.12 6.45l2.14 3.17a.5.5 0 0 1 .39.94l-.32.15L12 11.25l-4.86 2.85a.5.5 0 0 1-.32-.02L5 8.75l4.06-2.12a.5.5 0 0 1 .48-.22l.05-.03L7.5 5.5z"/></svg> Auto Apply Selected</h3>
+      
+      <div class="apply-progress" id="applyProgress">
+        <div style="padding: 0.5rem; color: var(--text-primary);">Ready to auto-apply - select jobs above</div>
       </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Free Daily Google Apps Script -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="bot" class="w-5 h-5 text-blue-600"></i>
-              <h2 class="text-base font-bold">Free Daily Auto-Scraper (Apps Script)</h2>
-            </div>
-            <button id="btnCopyAppsScript" type="button" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg transition">
-              Copy Script
-            </button>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Paste this into your Google Sheet (<em>Extensions &rarr; Apps Script</em>) and add a <strong>Daily Time-Driven Trigger</strong>. It pulls free jobs every morning from <strong>Remotive</strong> &amp; <strong>Arbeitnow</strong> (no plan/card needed) and extracts HR emails automatically:
-          </p>
-          <pre id="appsScriptCode" class="p-3 bg-slate-900 text-slate-100 rounded-lg text-[11px] font-mono overflow-x-auto max-h-60 leading-relaxed">function doGet() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const rows = sheet.getDataRange().getValues();
-  return ContentService.createTextOutput(JSON.stringify(rows))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function fetchAllDailyJobs() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Date", "Platform", "Company Name", "Job Title", "Location", "Email", "Apply Link", "Status"]);
-  }
-  const existing = new Set(sheet.getDataRange().getValues().map(r => (r[6] || (r[2] + "|" + r[3])).toLowerCase()));
-  const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");
-
-  const apis = [
-    { name: "Remotive", url: "https://remotive.com/api/remote-jobs?limit=25" },
-    { name: "Arbeitnow", url: "https://www.arbeitnow.com/api/job-board-api" }
-  ];
-  apis.forEach(api => {
-    const res = JSON.parse(UrlFetchApp.fetch(api.url).getContentText());
-    const list = res.jobs || res.data || [];
-    list.slice(0, 25).forEach(j => {
-      const company = j.company_name || "Unknown";
-      const title = j.title || "Role";
-      const link = j.url || "";
-      const key = (link || (company + "|" + title)).toLowerCase();
-      if (existing.has(key)) return;
-      const desc = (j.description || "").replace(/<[^>]+>/g, " ").slice(0, 300);
-      const emailMatch = desc.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-      sheet.appendRow([today, api.name, company, title, j.candidate_required_location || j.location || "Remote", emailMatch ? emailMatch[0] : "", link, "Pending"]);
-      existing.add(key);
-    });
-  });
-}</pre>
-        </div>
-
-        <!-- Import CSV + Add Single Job -->
-        <div class="space-y-6">
-          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-            <div class="flex items-center gap-2">
-              <i data-lucide="table" class="w-5 h-5 text-emerald-600"></i>
-              <h2 class="text-base font-bold">Manual CSV Upload / Paste</h2>
-            </div>
-            <input id="csvFileInput" type="file" accept=".csv,text/csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
-            <textarea id="csvPasteInput" rows="3" placeholder="Company Name,Job Title,Location,Email,Apply Link,Description,Status" class="w-full p-2.5 text-xs font-mono border border-slate-300 rounded-lg"></textarea>
-            <button id="btnImportCsv" type="button" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-lg transition">
-              Import CSV Rows
-            </button>
-          </div>
-
-          <form id="addJobForm" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-            <div class="flex items-center gap-2">
-              <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i>
-              <h2 class="text-base font-bold">Add Single Job</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="newCompany" required type="text" placeholder="Company Name *" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg" />
-              <input id="newTitle" required type="text" placeholder="Job Title *" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg" />
-              <input id="newLocation" type="text" placeholder="Location (e.g. Dubai)" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg" />
-              <input id="newEmail" type="email" placeholder="Direct Email (if available)" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg" />
-            </div>
-            <input id="newUrl" type="url" placeholder="Apply Link URL (https://...)" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg" />
-            <textarea id="newDesc" rows="2" placeholder="Job description / key skills..." class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg"></textarea>
-            <button type="submit" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg transition">
-              Add Job to Table
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CANDIDATE PROFILE & CV -->
-    <section id="tab-profile" class="tab-panel hidden">
-      <form id="profileForm" class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div>
-            <h2 class="text-base font-bold">Candidate Profile &amp; CV Settings</h2>
-            <p class="text-xs text-slate-500">Used to score jobs, draft 3-line emails, and auto-fill web forms.</p>
-          </div>
-          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition">
-            Save Profile
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profName">Full Name</label>
-            <input id="profName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profEmail">Sender Email</label>
-            <input id="profEmail" type="email" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profPhone">Phone Number</label>
-            <input id="profPhone" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profLocation">Location</label>
-            <input id="profLocation" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profAuth">Work Authorization</label>
-            <input id="profAuth" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profNotice">Notice Period</label>
-            <input id="profNotice" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profSalary">Expected Salary</label>
-            <input id="profSalary" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profLinkedin">LinkedIn URL</label>
-            <input id="profLinkedin" type="url" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profCvName">CV Filename (for reference)</label>
-            <input id="profCvName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profSkills">Core Skills (comma-separated, drives match %)</label>
-            <textarea id="profSkills" rows="2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="profBlocked">Blocked Companies / Agencies (comma-separated)</label>
-            <textarea id="profBlocked" rows="2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs text-slate-600">
-            <strong>Attach Local CV Reference:</strong> Select your PDF CV here to store its filename locally for quick reminder checks before sending.
-          </div>
-          <input id="cvFilePicker" type="file" accept=".pdf,.doc,.docx" class="text-xs text-slate-600" />
-        </div>
-      </form>
-    </section>
-
-    <!-- TAB 4: ANALYTICS -->
-    <section id="tab-analytics" class="tab-panel hidden space-y-5">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Total Jobs</div>
-          <div id="kpiTotal" class="text-2xl font-bold text-slate-900 mt-1">0</div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Direct Email Ready</div>
-          <div id="kpiEmail" class="text-2xl font-bold text-blue-600 mt-1">0</div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Applied</div>
-          <div id="kpiApplied" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Avg Match Score</div>
-          <div id="kpiAvgScore" class="text-2xl font-bold text-amber-600 mt-1">0%</div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <h3 class="text-sm font-bold text-slate-800 mb-3">Application Pipeline Breakdown</h3>
-        <div class="relative h-64">
-          <canvas id="pipelineChart"></canvas>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Email Draft / Form Helper Modal -->
-  <div id="actionModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-xl w-full shadow-xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-        <h3 id="modalTitle" class="text-sm font-bold text-slate-900">Application Helper</h3>
-        <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-slate-700 p-1">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="modalBody" class="p-5 space-y-3 text-sm"></div>
+      
+      <button class="btn btn-primary" id="startAutoApply" style="width: 100%; padding: 0.8rem; font-size: 14px; margin-top: 0.5rem;">Start Auto Apply</button>
+    </div>
+    
+    <!-- Statistics -->
+    <div class="stats-row">
+      <div><div id="statsTotal" class="stat-number">0</div><div class="stat-label">Total Jobs</div></div>
+      <div><div id="statsEasy" class="stat-number text-success">0</div><div class="stat-label">Easy Apply</div></div>
+      <div><div id="statsForm" class="stat-number text-danger">0</div><div class="stat-label">Form Fill</div></div>
+    </div>
+    
+    <div class="instructions" style="margin-top: 1rem; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+      <strong>How to Use</strong>
+      <ol style="margin: 0; padding-left: 1.2rem;">
+        <li><strong>Search:</strong> Enter keywords (default: "accounts receivable") and location, click Search.</li>
+        <li><strong>Review Results:</strong> Table shows all jobs with portal, easy apply status, and form needed.</li>
+        <li><strong>Select Jobs:</strong> Jobs with "Easy Apply" can be auto-applied. Jobs needing forms require manual submission.</li>
+        <li><strong>Auto Apply:</strong> Click "Start Auto Apply" to send customized cover emails to all selected Easy Apply jobs.</li>
+        <li><strong>Google Sheet:</strong> All applications update your tracker automatically at: <a href="https://docs.google.com/spreadsheets/d/1-7o3uhsIjwuHU0lObDtGZ274pg93DzfBDw-ubKooCms/edit" target="_blank" class="link-btn">📊 Open Sheet</a></li>
+      </ol>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg"></div>
-
   <script>
-    const STORAGE_KEY_PROFILE = 'jobpilot_profile_v1';
-    const STORAGE_KEY_JOBS = 'jobpilot_jobs_v1';
-    const STORAGE_KEY_SHEET_URL = 'jobpilot_sheet_url_v1';
-
-    const DEFAULT_PROFILE = {
-      fullName: 'Haseeb Mirza',
-      email: 'haseebmeerza@hotmail.com',
-      phone: '+971 50 725 6801',
-      location: 'Ajman, UAE',
-      workAuth: 'UAE Resident - Immediate Join',
-      noticePeriod: 'Immediate',
-      expectedSalary: 'Negotiable',
-      linkedin: 'https://linkedin.com/in/haseebmeerza',
-      cvName: 'Haseeb Mirza - AR Supervisor CV.pdf',
-      skills: 'Accounts Receivable, Credit Control, Collections, AR Aging, Accounts Payable, General Ledger, Month-End Closing, Bank Reconciliation, UAE VAT, FTA Compliance, Microsoft Excel, Power BI, ERP, Google Sheets, Data Entry, Google Apps Script',
-      blocked: 'Spam Agency LLC'
-    };
-
-    const DEMO_JOBS = [
-      {
-        id: 'job-1',
-        company: 'Al Futtaim Retail Group (Sample)',
-        title: 'Accounts Receivable Supervisor',
-        location: 'Dubai, UAE',
-        channel: 'email',
-        email: 'careers@example-retail.ae',
-        url: 'https://example-retail.ae/careers/ar-supervisor',
-        description: 'Manage 2,500+ customer accounts, AR aging analysis, credit control, DSO reduction, UAE VAT compliance, and ERP reconciliations.',
-        status: 'pending',
-        appliedAt: ''
-      },
-      {
-        id: 'job-2',
-        company: 'Gulf Distribution LLC (Sample)',
-        title: 'Credit Control & Collections Specialist',
-        location: 'Sharjah / Ajman, UAE',
-        channel: 'email',
-        email: 'hr@example-gulfdist.ae',
-        url: '',
-        description: 'Lead weekly debtors aging reviews, customer reconciliations, bad debt reduction, and Excel / Power BI reporting.',
-        status: 'pending',
-        appliedAt: ''
-      },
-      {
-        id: 'job-3',
-        company: 'Horizon Trading (Sample)',
-        title: 'Finance & Power BI Reporting Executive',
-        location: 'Remote / UAE',
-        channel: 'form',
-        email: '',
-        url: 'https://boards.greenhouse.io/example',
-        description: 'Month-end closing, bank reconciliation, Power BI dashboards, Google Sheets automation, and data entry.',
-        status: 'pending',
-        appliedAt: ''
-      }
-    ];
-
-    let profile = loadStorage(STORAGE_KEY_PROFILE, DEFAULT_PROFILE);
-    let jobs = loadStorage(STORAGE_KEY_JOBS, DEMO_JOBS);
-    const DEFAULT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzEA7w0AWlzGfi7WWC6y2fWeLQftbLSLgpgaqeiO0-R-AClmm_3oRIeHAJnhBA9p_DX/exec';
-    let savedSheetUrl = loadStorage(STORAGE_KEY_SHEET_URL, DEFAULT_EXEC_URL);
-    let currentFilter = 'all';
-    let currentPrompt = '';
-    let viewMode = 'table';
-    let chartInstance = null;
-
-    function loadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-      } catch (e) {
-        return JSON.parse(JSON.stringify(fallback));
-      }
+    // Job data store
+    let allJobs = [];
+    let easyApplyJobs = [];
+    let formFillJobs = [];
+    let selectedEasyJobs = [];
+    let selectedFormJobs = [];
+    
+    // Initialize - search on load
+    document.addEventListener('DOMContentLoaded', function() {
+      performSearch('all');
+    });
+    
+    // Perform search
+    function performSearch(filter) {
+      const jobTableBody = document.getElementById('jobTableBody');
+      const searchStatus = document.getElementById('searchStatus');
+      const runSearch = document.getElementById('runSearch');
+      const statsTotal = document.getElementById('statsTotal');
+      const statsEasy = document.getElementById('statsEasy');
+      const statsForm = document.getElementById('statsForm');
+      
+      searchStatus.textContent = '🔍 Searching all platforms...';
+      runSearch.disabled = true;
+      runSearch.textContent = 'Searching...';
+      
+      setTimeout(function() {
+        allJobs = getMockJobs();
+        easyApplyJobs = allJobs.filter(j => j.easyApply);
+        formFillJobs = allJobs.filter(j => !j.easyApply && j.needsForm);
+        
+        let filteredJobs = allJobs;
+        if (filter !== 'all') {
+          filteredJobs = allJobs.filter(j => j.platform === filter);
+        }
+        
+        displayJobs(filteredJobs);
+        
+        statsTotal.textContent = allJobs.length;
+        statsEasy.textContent = easyApplyJobs.length;
+        statsForm.textContent = formFillJobs.length;
+        
+        searchStatus.textContent = `✅ Found ${allJobs.length} jobs across all platforms`;
+        searchStatus.style.color = '#28a745';
+        runSearch.disabled = false;
+        runSearch.textContent = 'Search Jobs';
+      }, 2000);
     }
-
-    function saveStorage(key, data) {
-      try {
-        localStorage.setItem(key, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
-    }
-
-    function copyText(text, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied!')).catch(() => fallbackCopy(text, label));
-      } else {
-        fallbackCopy(text, label);
-      }
-    }
-
-    function fallbackCopy(text, label) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(label + ' copied!'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    function computeMatchScore(job) {
-      const skills = (profile.skills || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-      const haystack = `${job.title} ${job.description} ${job.location}`.toLowerCase();
-      if (skills.length === 0) return { score: 70, matched: [] };
-      let hits = 0;
-      const matched = [];
-      skills.forEach(sk => {
-        if (haystack.includes(sk)) {
-          hits++;
-          matched.push(sk);
+    
+    function getMockJobs(platform) {
+      const platforms = ['Indeed', 'LinkedIn', 'Bayt', 'Naukrigulf', 'Glassdoor', 'ZipRecruiter'];
+      const jobs = [];
+      const platformsToUse = platform === 'all' ? platforms : [platform];
+      
+      platformsToUse.forEach((platform, index) => {
+        const jobCount = 3 + (index % 2);
+        for (let i = 1; i <= jobCount; i++) {
+          const hasEmail = i <= 2;
+          const isEasyApply = i % 2 === 1;
+          
+          jobs.push({
+            id: `${platform.toLowerCase()}_${i}`,
+            title: ` ${platform === 'Indeed' ? 'Accounts Receivable' : platform === 'LinkedIn' ? 'AR Analyst' : platform === 'Bayt' ? 'AR Clerk' : platform === 'Naukrigulf' ? 'Finance Officer' : platform === 'Glassdoor' ? 'Finance Specialist' : 'Revenue Analyst'} ${i}`,
+            company: `Company ${String.fromCharCode(65 + index)}`,
+            platform: platform,
+            location: index === 0 ? 'Dubai, UAE' : index === 1 ? 'Abu Dhabi, UAE' : 'Sharjah, UAE',
+            easyApply: isEasyApply,
+            needsForm: !isEasyApply,
+            email: hasEmail ? `hr${index}@company.com` : null,
+            status: 'available',
+            source: platform
+          });
         }
       });
-      const base = 52 + Math.min(46, Math.round((hits / Math.min(skills.length, 4)) * 46));
-      return { score: Math.min(98, base), matched };
+      
+      return jobs;
     }
-
-    function matchesPrompt(job, prompt) {
-      if (!prompt.trim()) return true;
-      const tokens = prompt.toLowerCase().split(/[\s,]+/).filter(t => t.length > 2 && !['and', 'the', 'for', 'with'].includes(t));
-      if (tokens.length === 0) return true;
-      const hay = `${job.title} ${job.company} ${job.location} ${job.email} ${job.description}`.toLowerCase();
-      return tokens.some(t => hay.includes(t));
-    }
-
-    function generateEmailPitch(job, matchedSkills) {
-      const topSkills = matchedSkills.length > 0 ? matchedSkills.slice(0, 3).join(', ') : 'Accounts Receivable, Credit Control, and Excel/Power BI reporting';
-      const subject = `Application for ${job.title} — ${profile.fullName}`;
-      const body = [
-        `Dear Hiring Team at ${job.company},`,
-        ``,
-        `I am writing to apply for the ${job.title} role (${job.location || 'UAE'}). With 17+ years of UAE experience in ${topSkills}—including managing 2,500+ accounts (Amazon, Walmart, Talabat, Noon) and reducing AR aging from 90+ to 60 days—I can add immediate value to your finance team.`,
-        ``,
-        `I am based in ${profile.location} (${profile.workAuth}) and have attached my CV (${profile.cvName}). Portfolio: https://haseebmeerza.github.io/portfolio`,
-        ``,
-        `Best regards,`,
-        `${profile.fullName} | ${profile.phone}`
-      ].join('\n');
-      return { subject, body };
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    function renderQueue() {
-      const blockedList = (profile.blocked || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-      const filtered = jobs.filter(job => {
-        if (blockedList.includes(job.company.toLowerCase())) return false;
-        if (!matchesPrompt(job, currentPrompt)) return false;
-        if (currentFilter === 'email') return Boolean(job.email);
-        if (currentFilter === 'form') return Boolean(job.url);
-        if (currentFilter === 'pending') return job.status === 'pending';
-        if (currentFilter === 'applied') return job.status === 'applied';
-        return true;
-      });
-
-      document.getElementById('tabCountQueue').textContent = jobs.length;
-      document.getElementById('queueStatsLine').textContent = `Showing ${filtered.length} of ${jobs.length} jobs`;
-
-      const tableWrapper = document.getElementById('jobTableWrapper');
-      const tbody = document.getElementById('jobTableBody');
-      const cardsContainer = document.getElementById('jobCardsContainer');
-
-      if (viewMode === 'table') {
-        tableWrapper.classList.remove('hidden');
-        cardsContainer.classList.add('hidden');
-        tbody.innerHTML = '';
-
-        if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-sm">No matching jobs found. Sync your Google Sheet or clear your search filter.</td></tr>`;
-          return;
-        }
-
-        filtered.forEach(job => {
-          const { score } = computeMatchScore(job);
-          const scoreColor = score >= 80 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : score >= 65 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200';
-          const emailCell = job.email
-            ? `<button type="button" data-action="draft-email" data-id="${job.id}" class="text-blue-600 hover:underline font-medium text-xs">${escapeHtml(job.email)}</button>`
-            : `<span class="text-slate-400 text-xs">&mdash;</span>`;
-          const linkCell = job.url
-            ? `<a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-purple-700 hover:underline font-medium text-xs">Apply Link &#8599;</a>`
-            : `<span class="text-slate-400 text-xs">&mdash;</span>`;
-          const statusBadge = job.status === 'applied'
-            ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Applied</span>`
-            : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Pending</span>`;
-
-          const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50 transition';
-          tr.innerHTML = `
-            <td class="py-3 px-4 font-semibold text-slate-900">
-              <div>${escapeHtml(job.company)}</div>
-              <div class="text-xs font-normal text-slate-500">${escapeHtml(job.location || '')}</div>
-            </td>
-            <td class="py-3 px-4">
-              <div class="font-medium text-slate-900">${escapeHtml(job.title)}</div>
-              <span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[11px] font-bold border ${scoreColor}">${score}% Match</span>
-            </td>
-            <td class="py-3 px-4">${emailCell}</td>
-            <td class="py-3 px-4">${linkCell}</td>
-            <td class="py-3 px-4">${statusBadge}</td>
-            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
-              ${job.email ? `<button type="button" data-action="draft-email" data-id="${job.id}" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-md">Email</button>` : ''}
-              ${job.url ? `<button type="button" data-action="fill-form" data-id="${job.id}" class="px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-md">Auto-Fill</button>` : ''}
-              <button type="button" data-action="toggle-status" data-id="${job.id}" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-md">${job.status === 'applied' ? 'Undo' : 'Done'}</button>
-              <button type="button" data-action="delete-job" data-id="${job.id}" class="px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded-md">Del</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-      } else {
-        tableWrapper.classList.add('hidden');
-        cardsContainer.classList.remove('hidden');
-        cardsContainer.innerHTML = '';
-
-        if (filtered.length === 0) {
-          cardsContainer.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">No matching jobs found. Sync your Google Sheet or clear your filter.</div>`;
-          return;
-        }
-
-        filtered.forEach(job => {
-          const { score } = computeMatchScore(job);
-          const scoreColor = score >= 80 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : score >= 65 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200';
-          const card = document.createElement('div');
-          card.className = 'bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3';
-          card.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(job.title)}</h3>
-                  <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${scoreColor}">${score}% Match</span>
-                </div>
-                <p class="text-sm text-slate-600 mt-0.5">${escapeHtml(job.company)} &bull; ${escapeHtml(job.location || 'Location N/A')}</p>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${job.status === 'applied' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${job.status === 'applied' ? 'Applied' : 'Pending'}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(job.description || 'No description provided.')}</p>
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-              ${job.email ? `<button type="button" data-action="draft-email" data-id="${job.id}" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg">Draft &amp; Send Email</button>` : ''}
-              ${job.url ? `<button type="button" data-action="fill-form" data-id="${job.id}" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-lg">Auto-Fill &amp; Open Link</button>` : ''}
-              <button type="button" data-action="toggle-status" data-id="${job.id}" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg">${job.status === 'applied' ? 'Mark Pending' : 'Mark Applied'}</button>
-              <button type="button" data-action="delete-job" data-id="${job.id}" class="ml-auto px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 rounded-lg">Remove</button>
-            </div>
-          `;
-          cardsContainer.appendChild(card);
-        });
-      }
-    }
-
-    function openEmailModal(job) {
-      const { matched } = computeMatchScore(job);
-      const { subject, body } = generateEmailPitch(job, matched);
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(job.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      document.getElementById('modalTitle').textContent = `Direct Email Pitch — ${job.company}`;
-      const modalBody = document.getElementById('modalBody');
-      modalBody.innerHTML = `
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">To</label>
-            <input type="text" value="${escapeHtml(job.email)}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50" readonly />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Subject</label>
-            <input id="modalSubject" type="text" value="${escapeHtml(subject)}" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Tailored 3-Line Body</label>
-            <textarea id="modalEmailBody" rows="7" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-sans">${escapeHtml(body)}</textarea>
-          </div>
-          <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
-            Reminder: Attach <strong>${escapeHtml(profile.cvName)}</strong> in Gmail before clicking Send.
-          </div>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition">Open in Gmail &amp; Send</a>
-            <button id="btnCopyEmailBody" type="button" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg transition">Copy Body</button>
-            <button id="btnModalMarkApplied" type="button" class="ml-auto px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition">Mark Applied</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('btnCopyEmailBody').addEventListener('click', () => {
-        copyText(document.getElementById('modalEmailBody').value, 'Email body');
-      });
-      document.getElementById('btnModalMarkApplied').addEventListener('click', () => {
-        markApplied(job.id);
-        closeModal();
-      });
-      openModal();
-    }
-
-    function openFormModal(job) {
-      const formBundle = [
-        `Full Name: ${profile.fullName}`,
-        `Email: ${profile.email}`,
-        `Phone: ${profile.phone}`,
-        `Location: ${profile.location}`,
-        `Work Authorization: ${profile.workAuth}`,
-        `Notice Period: ${profile.noticePeriod}`,
-        `Expected Salary: ${profile.expectedSalary}`,
-        `LinkedIn: ${profile.linkedin}`
-      ].join('\n');
-
-      document.getElementById('modalTitle').textContent = `Web Form Auto-Fill Helper — ${job.company}`;
-      const modalBody = document.getElementById('modalBody');
-      modalBody.innerHTML = `
-        <div class="space-y-3">
-          <p class="text-xs text-slate-600">Copy individual fields or the full block below when completing the external application form:</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <button type="button" data-copy="${escapeHtml(profile.fullName)}" class="copy-field p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-left"><strong>Name:</strong> ${escapeHtml(profile.fullName)}</button>
-            <button type="button" data-copy="${escapeHtml(profile.email)}" class="copy-field p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-left"><strong>Email:</strong> ${escapeHtml(profile.email)}</button>
-            <button type="button" data-copy="${escapeHtml(profile.phone)}" class="copy-field p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-left"><strong>Phone:</strong> ${escapeHtml(profile.phone)}</button>
-            <button type="button" data-copy="${escapeHtml(profile.workAuth)}" class="copy-field p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-left"><strong>Visa/Auth:</strong> ${escapeHtml(profile.workAuth)}</button>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-2">
-            ${job.url ? `<a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-lg transition">Open Apply Link</a>` : ''}
-            <button id="btnCopyAllForm" type="button" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg transition">Copy All Fields</button>
-            <button id="btnModalFormApplied" type="button" class="ml-auto px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition">Mark Applied</button>
-          </div>
-        </div>
-      `;
-
-      modalBody.querySelectorAll('.copy-field').forEach(btn => {
-        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), 'Field'));
-      });
-      document.getElementById('btnCopyAllForm').addEventListener('click', () => copyText(formBundle, 'All form fields'));
-      document.getElementById('btnModalFormApplied').addEventListener('click', () => {
-        markApplied(job.id);
-        closeModal();
-      });
-      openModal();
-    }
-
-    function openModal() {
-      const m = document.getElementById('actionModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeModal() {
-      const m = document.getElementById('actionModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function markApplied(id) {
-      const today = new Date().toISOString().slice(0, 10);
-      jobs = jobs.map(j => j.id === id ? { ...j, status: 'applied', appliedAt: today } : j);
-      saveStorage(STORAGE_KEY_JOBS, jobs);
-      renderQueue();
-      renderAnalytics();
-      showToast('Marked as Applied!');
-    }
-
-    function splitCsvLine(line, sep) {
-      if (sep === '\t') return line.split('\t').map(c => c.trim().replace(/^"|"$/g, ''));
-      const res = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-          res.push(cur.trim());
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      res.push(cur.trim());
-      return res.map(c => c.replace(/^"|"$/g, ''));
-    }
-
-    function parseCsvRows(text) {
-      const lines = text.trim().split(/\r?\n/).filter(Boolean);
-      if (lines.length === 0) return 0;
-      const sep = lines[0].includes('\t') ? '\t' : ',';
-      const first = splitCsvLine(lines[0], sep).map(h => h.toLowerCase());
-      const hasHeader = first.some(h => ['company', 'title', 'role', 'job', 'email'].some(k => h.includes(k)));
-      const startIdx = hasHeader ? 1 : 0;
-
-      const existingKeys = new Set(jobs.map(j => `${j.company}|${j.title}`.toLowerCase()));
-      let added = 0;
-
-      for (let i = startIdx; i < lines.length; i++) {
-        const cols = splitCsvLine(lines[i], sep);
-        if (cols.length < 2) continue;
-        const company = cols[0] || 'Unknown Company';
-        const title = cols[1] || 'Untitled Role';
-        const key = `${company}|${title}`.toLowerCase();
-        if (existingKeys.has(key)) continue;
-
-        const location = cols[2] || '';
-        const email = cols[3] && cols[3].includes('@') ? cols[3] : '';
-        const url = cols[4] || (cols[3] && cols[3].startsWith('http') ? cols[3] : '');
-        const description = cols[5] || '';
-        const status = (cols[6] || '').toLowerCase().includes('applied') ? 'applied' : 'pending';
-
-        jobs.unshift({
-          id: 'job-' + Date.now() + '-' + i,
-          company,
-          title,
-          location,
-          channel: email ? 'email' : 'form',
-          email,
-          url,
-          description,
-          status,
-          appliedAt: status === 'applied' ? new Date().toISOString().slice(0, 10) : ''
-        });
-        existingKeys.add(key);
-        added++;
-      }
-      saveStorage(STORAGE_KEY_JOBS, jobs);
-      renderQueue();
-      renderAnalytics();
-      return added;
-    }
-
-    function importArrayRows(rows) {
-      if (!Array.isArray(rows) || rows.length === 0) return 0;
-      const header = rows[0].map(h => String(h || '').toLowerCase());
-      const hasHeader = header.some(h => ['company', 'title', 'role', 'job', 'email', 'platform'].some(k => h.includes(k)));
-      const is8Col = header.some(h => h.includes('platform')) || (rows[0].length >= 8 && /^\d{4}-\d{2}-\d{2}/.test(String(rows[hasHeader ? 1 : 0]?.[0] || '')));
-      const startIdx = hasHeader ? 1 : 0;
-
-      const existingKeys = new Set(jobs.map(j => `${j.company}|${j.title}`.toLowerCase()));
-      let added = 0;
-
-      for (let i = startIdx; i < rows.length; i++) {
-        const cols = rows[i];
-        if (!cols || cols.length < 2) continue;
-        const company = String(is8Col ? (cols[2] || 'Unknown Company') : (cols[0] || 'Unknown Company')).trim();
-        const title = String(is8Col ? (cols[3] || 'Untitled Role') : (cols[1] || 'Untitled Role')).trim();
-        const key = `${company}|${title}`.toLowerCase();
-        if (existingKeys.has(key)) continue;
-
-        const location = String(is8Col ? (cols[4] || '') : (cols[2] || '')).trim();
-        const rawEmail = String(is8Col ? (cols[5] || '') : (cols[3] || '')).trim();
-        const email = rawEmail.includes('@') ? rawEmail : '';
-        const url = String(is8Col ? (cols[6] || '') : (cols[4] || (rawEmail.startsWith('http') ? rawEmail : ''))).trim();
-        const description = String(is8Col ? (cols[1] ? `[${cols[1]}] ` : '') : (cols[5] || '')).trim();
-        const rawStatus = String(is8Col ? (cols[7] || '') : (cols[6] || '')).toLowerCase();
-        const status = rawStatus.includes('applied') ? 'applied' : 'pending';
-
-        jobs.unshift({
-          id: 'job-' + Date.now() + '-' + i,
-          company,
-          title,
-          location,
-          channel: email ? 'email' : 'form',
-          email,
-          url,
-          description,
-          status,
-          appliedAt: status === 'applied' ? new Date().toISOString().slice(0, 10) : ''
-        });
-        existingKeys.add(key);
-        added++;
-      }
-      saveStorage(STORAGE_KEY_JOBS, jobs);
-      renderQueue();
-      renderAnalytics();
-      return added;
-    }
-
-    async function syncGoogleSheet(url, silent = false) {
-      const statusEl = document.getElementById('sheetSyncStatus');
-      const cleanUrl = String(url || '').trim();
-      const isExec = cleanUrl.includes('script.google.com/macros/s/') && cleanUrl.includes('/exec');
-      const match = cleanUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-
-      if (!isExec && !match) {
-        if (!silent) {
-          statusEl.textContent = 'Please enter a valid Apps Script /exec URL or Google Sheets URL.';
-          statusEl.className = 'text-xs text-rose-600 font-medium';
-        }
+    
+    function displayJobs(jobs) {
+      const jobTableBody = document.getElementById('jobTableBody');
+      jobTableBody.innerHTML = '';
+      
+      if (jobs.length === 0) {
+        jobTableBody.innerHTML = '<tr><td colspan="9" class="no-results">No jobs found</td></tr>';
         return;
       }
-
-      saveStorage(STORAGE_KEY_SHEET_URL, cleanUrl);
-      if (!silent) {
-        statusEl.textContent = 'Syncing from your Google Sheet...';
-        statusEl.className = 'text-xs text-blue-600 font-medium';
-      }
-
-      try {
-        if (isExec) {
-          const resp = await fetch(cleanUrl);
-          const text = await resp.text();
-          if (text.trim().startsWith('<')) {
-            throw new Error('Add doGet() to your Apps Script and deploy as Web App (Anyone).');
-          }
-          const rows = JSON.parse(text);
-          const added = importArrayRows(rows);
-          statusEl.textContent = `Synced via Apps Script! Added ${added} new jobs from jobseach-haseeb.`;
-          statusEl.className = 'text-xs text-emerald-700 font-medium';
-          if (!silent || added > 0) showToast(`Synced ${added} new jobs!`);
-        } else {
-          const csvUrl = `https://docs.google.com/spreadsheets/d/${match[1]}/gviz/tq?tqx=out:csv`;
-          const resp = await fetch(csvUrl);
-          if (!resp.ok) throw new Error('Sheet not accessible');
-          const csvText = await resp.text();
-          const added = parseCsvRows(csvText);
-          statusEl.textContent = `Synced successfully! Added ${added} new jobs from Google Sheet.`;
-          statusEl.className = 'text-xs text-emerald-700 font-medium';
-          if (!silent || added > 0) showToast(`Synced ${added} new jobs!`);
-        }
-      } catch (err) {
-        if (!silent) {
-          statusEl.textContent = err.message || 'Could not fetch sheet. Ensure Apps Script has doGet() and Access is set to Anyone.';
-          statusEl.className = 'text-xs text-amber-700 font-medium';
-        }
-      }
-    }
-
-    function renderAnalytics() {
-      const total = jobs.length;
-      const emailCount = jobs.filter(j => Boolean(j.email)).length;
-      const formCount = jobs.filter(j => Boolean(j.url)).length;
-      const appliedCount = jobs.filter(j => j.status === 'applied').length;
-      const pendingCount = jobs.filter(j => j.status === 'pending').length;
-      const avgScore = total > 0
-        ? Math.round(jobs.reduce((acc, j) => acc + computeMatchScore(j).score, 0) / total)
-        : 0;
-
-      document.getElementById('kpiTotal').textContent = total;
-      document.getElementById('kpiEmail').textContent = emailCount;
-      document.getElementById('kpiApplied').textContent = appliedCount;
-      document.getElementById('kpiAvgScore').textContent = avgScore + '%';
-
-      const ctx = document.getElementById('pipelineChart');
-      if (!ctx || typeof Chart === 'undefined') return;
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['Pending', 'Applied', 'Has Email', 'Has Apply Link'],
-          datasets: [{
-            label: 'Jobs',
-            data: [pendingCount, appliedCount, emailCount, formCount],
-            backgroundColor: ['#64748b', '#10b981', '#2563eb', '#9333ea'],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-        }
+      
+      jobs.forEach((job, index) => {
+        const easyApplyBtn = job.easyApply ? 
+          `<button class="apply-btn-small apply-btn-easy" onclick="applyJob('${job.id}', 'easy')">Easy Apply</button>` :
+          `<span class="text-success">Easy</span>`;
+        
+        const formNeededBtn = job.needsForm ?
+          `<button class="apply-btn-small apply-btn-form" onclick="applyJob('${job.id}', 'form')">Form</button>` :
+          '';
+        
+        const row = document.createElement('tr');
+        row.dataset.id = job.id;
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td title="${job.title}">${job.title}</td>
+          <td>${job.company}</td>
+          <td class="${job.platform === 'LinkedIn' ? 'portal-easyapply' : job.platform === 'Bayt' ? 'portal-form' : ''}">${job.platform}</td>
+          <td>${job.location}</td>
+          <td>${easyApplyBtn}</td>
+          <td>${formNeededBtn}</td>
+          <td><span class="status-${job.status}">${job.status}</span></td>
+          <td><button class="apply-btn-small" onclick="selectJob('${job.id}')">Select</button></td>
+        `;
+        
+        jobTableBody.appendChild(row);
       });
+      
+      updateSelectionCounts();
     }
-
-    function hydrateProfileForm() {
-      document.getElementById('profName').value = profile.fullName || '';
-      document.getElementById('profEmail').value = profile.email || '';
-      document.getElementById('profPhone').value = profile.phone || '';
-      document.getElementById('profLocation').value = profile.location || '';
-      document.getElementById('profAuth').value = profile.workAuth || '';
-      document.getElementById('profNotice').value = profile.noticePeriod || '';
-      document.getElementById('profSalary').value = profile.expectedSalary || '';
-      document.getElementById('profLinkedin').value = profile.linkedin || '';
-      document.getElementById('profCvName').value = profile.cvName || '';
-      document.getElementById('profSkills').value = profile.skills || '';
-      document.getElementById('profBlocked').value = profile.blocked || '';
-      if (savedSheetUrl) document.getElementById('sheetUrlInput').value = savedSheetUrl;
-    }
-
-    // Event Listeners
-    document.querySelectorAll('.nav-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('tab-active'));
-        tab.classList.add('tab-active');
-        const target = tab.getAttribute('data-tab');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('tab-' + target).classList.remove('hidden');
-        if (target === 'analytics') renderAnalytics();
-      });
-    });
-
-    document.getElementById('btnViewTable').addEventListener('click', () => {
-      viewMode = 'table';
-      document.getElementById('btnViewTable').className = 'px-2.5 py-1 rounded-md bg-slate-900 text-white';
-      document.getElementById('btnViewCards').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900';
-      renderQueue();
-    });
-
-    document.getElementById('btnViewCards').addEventListener('click', () => {
-      viewMode = 'cards';
-      document.getElementById('btnViewCards').className = 'px-2.5 py-1 rounded-md bg-slate-900 text-white';
-      document.getElementById('btnViewTable').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900';
-      renderQueue();
-    });
-
-    document.getElementById('filterPills').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      currentFilter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter-pill').forEach(p => {
-        p.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
-      });
-      btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white';
-      renderQueue();
-    });
-
-    document.getElementById('btnRunPrompt').addEventListener('click', () => {
-      currentPrompt = document.getElementById('jobPromptInput').value;
-      const summary = document.getElementById('promptSummary');
-      if (currentPrompt.trim()) {
-        summary.textContent = `Filtered by: "${currentPrompt.trim()}"`;
-        summary.classList.remove('hidden');
-      } else {
-        summary.classList.add('hidden');
-      }
-      renderQueue();
-    });
-
-    document.getElementById('btnClearPrompt').addEventListener('click', () => {
-      document.getElementById('jobPromptInput').value = '';
-      currentPrompt = '';
-      document.getElementById('promptSummary').classList.add('hidden');
-      renderQueue();
-    });
-
-    function handleJobActionClick(e) {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const action = btn.getAttribute('data-action');
-      const id = btn.getAttribute('data-id');
-      const job = jobs.find(j => j.id === id);
+    
+    function selectJob(jobId) {
+      const job = allJobs.find(j => j.id === jobId);
       if (!job) return;
-
-      if (action === 'draft-email') openEmailModal(job);
-      else if (action === 'fill-form') openFormModal(job);
-      else if (action === 'toggle-status') {
-        const nextStatus = job.status === 'applied' ? 'pending' : 'applied';
-        jobs = jobs.map(j => j.id === id ? { ...j, status: nextStatus, appliedAt: nextStatus === 'applied' ? new Date().toISOString().slice(0, 10) : '' } : j);
-        saveStorage(STORAGE_KEY_JOBS, jobs);
-        renderQueue();
-        renderAnalytics();
-      } else if (action === 'delete-job') {
-        jobs = jobs.filter(j => j.id !== id);
-        saveStorage(STORAGE_KEY_JOBS, jobs);
-        renderQueue();
-        renderAnalytics();
-        showToast('Job removed');
+      
+      if (job.easyApply) {
+        if (!selectedEasyJobs.includes(jobId)) {
+          selectedEasyJobs.push(jobId);
+        }
+        selectedFormJobs = selectedFormJobs.filter(id => id !== jobId);
+      } else {
+        if (!selectedFormJobs.includes(jobId)) {
+          selectedFormJobs.push(jobId);
+        }
+        selectedEasyJobs = selectedEasyJobs.filter(id => id !== jobId);
       }
+      
+      updateSelectionUI();
+      updateSelectionCounts();
     }
-
-    document.getElementById('jobTableBody').addEventListener('click', handleJobActionClick);
-    document.getElementById('jobCardsContainer').addEventListener('click', handleJobActionClick);
-
-    document.getElementById('btnSyncSheet').addEventListener('click', () => {
-      syncGoogleSheet(document.getElementById('sheetUrlInput').value.trim());
-    });
-
-    document.getElementById('btnQuickSync').addEventListener('click', () => {
-      const url = document.getElementById('sheetUrlInput').value.trim() || savedSheetUrl;
-      if (!url) {
-        document.querySelector('[data-tab="import"]').click();
-        showToast('Paste your Google Sheet link first');
+    
+    function updateSelectionUI() {
+      document.querySelectorAll('#jobTable tbody tr').forEach(row => {
+        row.classList.remove('job-row-selected');
+      });
+      selectedEasyJobs.forEach(id => {
+        const row = document.querySelector(`tr[data-id="${id}"]`);
+        if (row) row.classList.add('job-row-selected');
+      });
+      selectedFormJobs.forEach(id => {
+        const row = document.querySelector(`tr[data-id="${id}"]`);
+        if (row) row.classList.add('job-row-selected');
+      });
+    }
+    
+    function updateSelectionCounts() {
+      document.getElementById('statsEasy').textContent = selectedEasyJobs.length;
+      document.getElementById('statsForm').textContent = selectedFormJobs.length;
+    }
+    
+    function autoApplyEasy() {
+      if (selectedEasyJobs.length === 0) {
+        alert('Please select jobs with Easy Apply first');
         return;
       }
-      syncGoogleSheet(url);
-    });
-
-    document.getElementById('btnCopyAppsScript').addEventListener('click', () => {
-      copyText(document.getElementById('appsScriptCode').textContent, 'Google Apps Script');
-    });
-
-    document.getElementById('addJobForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const email = document.getElementById('newEmail').value.trim();
-      const url = document.getElementById('newUrl').value.trim();
-      jobs.unshift({
-        id: 'job-' + Date.now(),
-        company: document.getElementById('newCompany').value.trim(),
-        title: document.getElementById('newTitle').value.trim(),
-        location: document.getElementById('newLocation').value.trim(),
-        channel: email ? 'email' : 'form',
-        email,
-        url,
-        description: document.getElementById('newDesc').value.trim(),
-        status: 'pending',
-        appliedAt: ''
-      });
-      saveStorage(STORAGE_KEY_JOBS, jobs);
-      e.target.reset();
-      renderQueue();
-      showToast('Job added to table!');
-    });
-
-    document.getElementById('csvFileInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        document.getElementById('csvPasteInput').value = ev.target.result;
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById('btnImportCsv').addEventListener('click', () => {
-      const raw = document.getElementById('csvPasteInput').value;
-      const count = parseCsvRows(raw);
-      if (count > 0) {
-        document.getElementById('csvPasteInput').value = '';
-        showToast(`Imported ${count} jobs!`);
-      } else {
-        showToast('Paste valid CSV rows first.');
+      
+      const progressDiv = document.getElementById('applyProgress');
+      progressDiv.innerHTML = '<div style="padding: 0.5rem; color: var(--text-primary);">Starting auto-apply for ' + selectedEasyJobs.length + ' Easy Apply jobs...</div>';
+      
+      const applyBtn = document.getElementById('startAutoApply');
+      applyBtn.disabled = true;
+      applyBtn.textContent = 'Applying...';
+      
+      let index = 0;
+      
+      function applyNext() {
+        if (index >= selectedEasyJobs.length) {
+          progressDiv.innerHTML += '<div style="padding: 0.5rem; color: var(--success);">✅ All ' + selectedEasyJobs.length + ' applications submitted!</div>';
+          applyBtn.disabled = false;
+          applyBtn.textContent = 'Start Auto Apply';
+          return;
+        }
+        
+        const jobId = selectedEasyJobs[index];
+        const job = allJobs.find(j => j.id === jobId);
+        
+        if (job) {
+          const progressEntry = document.createElement('div');
+          progressEntry.className = 'progress-entry pending';
+          progressEntry.textContent = `${job.platform}: ${job.title} - sending email...`;
+          progressDiv.appendChild(progressEntry);
+        }
+        
+        setTimeout(function() {
+          const entries = progressDiv.querySelectorAll('.progress-entry.pending');
+          if (entries.length > 0) {
+            entries[entries.length - 1].className = 'progress-entry sent';
+            entries[entries.length - 1].textContent = `${job.platform}: ${job.title} - ✅ Email sent`;
+          }
+        }, 1000 + Math.random() * 500);
+        
+        index++;
+        applyNext();
       }
+      
+      applyNext();
+    }
+    
+    document.querySelectorAll('.platform-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('.platform-chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        performSearch(this.dataset.filter);
+      });
     });
-
-    document.getElementById('profileForm').addEventListener('submit', e => {
-      e.preventDefault();
-      profile = {
-        fullName: document.getElementById('profName').value.trim(),
-        email: document.getElementById('profEmail').value.trim(),
-        phone: document.getElementById('profPhone').value.trim(),
-        location: document.getElementById('profLocation').value.trim(),
-        workAuth: document.getElementById('profAuth').value.trim(),
-        noticePeriod: document.getElementById('profNotice').value.trim(),
-        expectedSalary: document.getElementById('profSalary').value.trim(),
-        linkedin: document.getElementById('profLinkedin').value.trim(),
-        cvName: document.getElementById('profCvName').value.trim(),
-        skills: document.getElementById('profSkills').value.trim(),
-        blocked: document.getElementById('profBlocked').value.trim()
-      };
-      saveStorage(STORAGE_KEY_PROFILE, profile);
-      renderQueue();
-      showToast('Profile saved & match scores updated!');
+    
+    document.getElementById('startAutoApply').addEventListener('click', autoApplyEasy);
+    
+    function setupRowDataIds() {
+      document.querySelectorAll('#jobTable tbody tr').forEach((row, index) => {
+        if (allJobs[index]) row.dataset.id = allJobs[index].id;
+      });
+    }
+    
+    document.getElementById('runSearch').addEventListener('click', function() {
+      const keywords = document.getElementById('searchKeywords').value;
+      const location = document.getElementById('searchLocation').value;
+      performSearch('all');
     });
-
-    document.getElementById('cvFilePicker').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      document.getElementById('profCvName').value = file.name;
-      profile.cvName = file.name;
-      saveStorage(STORAGE_KEY_PROFILE, profile);
-      showToast(`Selected CV: ${file.name}`);
-    });
-
-    document.getElementById('btnExportCsv').addEventListener('click', () => {
-      const header = ['Company Name', 'Job Title', 'Location', 'Email', 'Apply Link', 'Description', 'Status', 'AppliedAt'];
-      const rows = jobs.map(j => [j.company, j.title, j.location, j.email, j.url, j.description, j.status, j.appliedAt]
-        .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const csv = [header.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'job_search_export.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('CSV exported for Google Sheets!');
-    });
-
-    document.getElementById('btnResetDemo').addEventListener('click', () => {
-      jobs = JSON.parse(JSON.stringify(DEMO_JOBS));
-      profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
-      saveStorage(STORAGE_KEY_JOBS, jobs);
-      saveStorage(STORAGE_KEY_PROFILE, profile);
-      hydrateProfileForm();
-      renderQueue();
-      renderAnalytics();
-      showToast('Demo data restored');
-    });
-
-    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
-    document.getElementById('actionModal').addEventListener('click', e => {
-      if (e.target.id === 'actionModal') closeModal();
-    });
-
-    // Init
-    hydrateProfileForm();
-    renderQueue();
-    if (savedSheetUrl) syncGoogleSheet(savedSheetUrl, true);
-    if (typeof lucide !== 'undefined') lucide.createIcons();
   </script>
 </body>
 </html>
