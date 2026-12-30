@@ -70,12 +70,15 @@ td::before{content:attr(data-l);color:var(--mu);font-size:12px}td .b,td select{j
 }
 dialog{width:min(520px,92vw);max-height:85vh;overflow:auto;background:var(--cd);color:var(--tx);border:2px solid var(--hd);border-radius:10px;padding:16px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog p{margin:0 0 8px;overflow-wrap:anywhere}dialog small{color:var(--mu)}
 .t8,nav .t8{--c:#9b1c1c}
+nav button,nav button.on{border:2px solid var(--ib)!important;border-radius:8px!important;margin:3px;padding:9px 14px;cursor:pointer}
+nav button:not(.on){background:var(--cd)!important}
+nav button.on{box-shadow:inset 0 -4px 0 var(--c);font-weight:700}
 </style></head><body class="t0">
 <header><div class="w"><div><h1>Job Dashboard</h1><small>Muhammad Haseeb Mirza</small></div><div class="hb"><button id="rf">Refresh</button><button id="th">Theme</button><button id="cf">Connect</button></div></div></header>
 <div class="w lay"><nav id="nav"></nav><main id="mn"></main></div><div id="msg"></div>
 <script>
 const TABS=[['se','Latest'],['pv','Previous'],['wi','Walk-in'],['ov','Overview'],['gl','World'],['cv','CVs'],['ca','Canada']],MAX=150,DAYS=3,THS=['sky','mint','navy'];
-let D=null,X=null,WI=null,T=localStorage.getItem('jd_tab')||'se',Q='',RM='all',SA=false,WE='all',WF=false,U=localStorage.getItem('jd_url')||'https://script.google.com/macros/s/AKfycbzEA7w0AWlzGfi7WWC6y2fWeLQftbLSLgpgaqeiO0-R-AClmm_3oRIeHAJnhBA9p_DX/exec',K=localStorage.getItem('jd_key')||'';
+let D=null,X=null,WI=null,T=localStorage.getItem('jd_tab')||'se',Q='',RM='all',SA=true,WE='all',WF=false,U=localStorage.getItem('jd_url')||'https://script.google.com/macros/s/AKfycbzEA7w0AWlzGfi7WWC6y2fWeLQftbLSLgpgaqeiO0-R-AClmm_3oRIeHAJnhBA9p_DX/exec',K=localStorage.getItem('jd_key')||'';
 document.documentElement.dataset.th=localStorage.getItem('jd_th2')||'sky';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
