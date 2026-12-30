@@ -69,11 +69,12 @@ td{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;border-width:0
 td::before{content:attr(data-l);color:var(--mu);font-size:12px}td .b,td select{justify-self:start}
 }
 dialog{width:min(520px,92vw);max-height:85vh;overflow:auto;background:var(--cd);color:var(--tx);border:2px solid var(--hd);border-radius:10px;padding:16px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog p{margin:0 0 8px;overflow-wrap:anywhere}dialog small{color:var(--mu)}
+.t8,nav .t8{--c:#9b1c1c}
 </style></head><body class="t0">
 <header><div class="w"><div><h1>Job Dashboard</h1><small>Muhammad Haseeb Mirza</small></div><div class="hb"><button id="rf">Refresh</button><button id="th">Theme</button><button id="cf">Connect</button></div></div></header>
 <div class="w lay"><nav id="nav"></nav><main id="mn"></main></div><div id="msg"></div>
 <script>
-const TABS=[['se','Latest'],['pv','Previous'],['wi','Walk-in'],['ov','Overview'],['da','Direct Apply'],['ea','Easy Apply'],['fo','Forms'],['cv','CVs']],MAX=150,DAYS=3,THS=['sky','mint','navy'];
+const TABS=[['se','Latest'],['pv','Previous'],['wi','Walk-in'],['ov','Overview'],['da','Direct Apply'],['ea','Easy Apply'],['fo','Forms'],['cv','CVs'],['ca','Canada']],MAX=150,DAYS=3,THS=['sky','mint','navy'];
 let D=null,X=null,WI=null,T=localStorage.getItem('jd_tab')||'se',Q='',RM='all',SA=false,WE='all',WF=false,U=localStorage.getItem('jd_url')||'https://script.google.com/macros/s/AKfycbzEA7w0AWlzGfi7WWC6y2fWeLQftbLSLgpgaqeiO0-R-AClmm_3oRIeHAJnhBA9p_DX/exec',K=localStorage.getItem('jd_key')||'';
 document.documentElement.dataset.th=localStorage.getItem('jd_th2')||'sky';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -109,7 +110,7 @@ const saBox=()=>`<label class="ck1"><input type="checkbox" id="sa"${SA?' checked
 const bindSa=()=>{$('#sa').onchange=e=>{SA=e.target.checked;draw()}};
 const tb=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 function draw(){if(!D||!X)return;const i=TABS.findIndex(t=>t[0]==T);document.body.className='t'+i;localStorage.setItem('jd_tab',T);
-const open=l=>l.filter(o=>!X.done.has(o.k)),mine=o=>RM=='all'||(RM=='remote')==isRem(o.r),N={se:open(X.all).filter(o=>o.d>=X.cut&&mine(o)).length,pv:open(X.all).filter(o=>o.d<X.cut&&mine(o)).length,da:open(cur(D.direct)).filter(o=>!o.r.Status).length,ea:open(cur(D.easy)).length,fo:open(cur(D.forms)).length};$('#nav').innerHTML=TABS.map((t,j)=>`<button class="t${j}${t[0]==T?' on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[0] in N?`<i>${N[t[0]]}</i>`:''}</button>`).join('');document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()});({ov,se:()=>jobs(false),pv:()=>jobs(true),wi,da,ea,fo,cv})[T]()}
+const open=l=>l.filter(o=>!X.done.has(o.k)),mine=o=>RM=='all'||(RM=='remote')==isRem(o.r),N={se:open(X.all).filter(o=>o.d>=X.cut&&mine(o)).length,pv:open(X.all).filter(o=>o.d<X.cut&&mine(o)).length,da:open(cur(D.direct)).filter(o=>!o.r.Status).length,ea:open(cur(D.easy)).length,fo:open(cur(D.forms)).length};$('#nav').innerHTML=TABS.map((t,j)=>`<button class="t${j}${t[0]==T?' on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[0] in N?`<i>${N[t[0]]}</i>`:''}</button>`).join('');document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()});({ov,se:()=>jobs(false),pv:()=>jobs(true),wi,da,ea,fo,cv,ca})[T]()}
 function row(o){const x=o.r,done=X.done.has(o.k),e=X.easy.get(o.k),f=X.form.get(o.k);let act='';if(done)act='Yes';else if(e)act=`<button class="b" data-e="${e._row}">Mark applied</button>`;else if(f)act=`<button class="b" data-f="${f._row}">Mark applied</button>`;
 return`<tr class="${done?'done':''}"><td>${o.d?fmt(o.d):'-'}</td><td><b>${E(x['Job Title'])}</b></td><td>${E(x.Company)}</td><td>${E(x.Location)}${isRem(x)?' (Remote)':''}</td><td>${E(x.Portal)}<br><small>${E(x['Apply Type'])}</small></td><td>${E(sd(x['Posted Date']))}</td><td>${E(x.Email).replace('@','<wbr>@')}</td><td>${jd(x,o.d)}</td><td>${act}</td></tr>`}
 function jobs(old){const from=fmt(X.cut);$('#mn').innerHTML=`<div class="cd"><h2>${old?'Previous jobs (before '+from+')':'Latest jobs ('+from+' to '+today()+')'}</h2><div class="row"><div><label>Filter</label><input id="q" placeholder="Title, company, portal, date" value="${E(Q)}"></div><div><label>Show</label><select id="rm"><option value="uae">UAE jobs (no remote)</option><option value="remote">Remote jobs only</option><option value="all">All</option></select></div></div>${saBox()}${old?'':'<div class="sb"><button class="b" data-go="run">Search new jobs now</button>'+['LinkedIn','Indeed','Bayt','NaukriGulf'].map(p=>`<button class="b o" data-go="${p}">Open ${p}</button>`).join('')+'</div>'}</div><div id="tb"></div>`;$('#rm').value=RM;
@@ -119,6 +120,9 @@ document.querySelectorAll('button[data-e]').forEach(b=>b.onclick=()=>markEasy(+b
 $('#q').oninput=e=>{Q=e.target.value;f()};$('#rm').onchange=e=>{RM=e.target.value;draw()};bindSa();f()}
 const markEasy=row=>run('mark',{sheet:'Easy Apply',row,values:{'Applied?':true,'Date Applied':today()}},'Saving...');
 const markForm=(row,s)=>run('mark',{sheet:'Fill-up Forms',row,values:{'Form Status':s,'Date Submitted':s==='Submitted'?today():''}},'Saving...');
+function ca(){const u='https://www.jobbank.gc.ca/jobsearch/jobsearch?fsrc=32&sort=D';
+$('#mn').innerHTML=`<div class="cd"><h2>Canada: LMIA jobs</h2><p>Official Job Bank lists, newest first. Employers here have asked for or received an LMIA.</p><div class="sb">${[['Accounting clerks (AR/AP)','&fn21=14200'],['Bookkeepers','&fn21=12200'],['Data entry','&fn21=14111'],['All LMIA jobs','']].map(v=>lk(u+v[1],v[0])).join('')}</div></div>
+<div class="cd"><h2>Check before you apply</h2><p>The posting must say it accepts candidates <b>with or without a valid Canadian work permit</b>.</p><p>LMIA jobs are worked inside Canada, not remotely.</p><p><b>Never pay</b> anyone for a job offer or an LMIA.</p><p>Many lower-wage jobs in larger cities cannot get an LMIA when local unemployment is 6% or higher.</p></div>`}
 async function wi(){$('#mn').innerHTML='<div class="cd"><h2>Walk-in interviews</h2><p>Loading...</p></div>';
 if(!WI){try{WI=await (await fetch('walkin.json?'+Date.now())).json()}catch(e){WI={updated:'-',items:[],src:[]}}}
 const n=new Date();n.setHours(0,0,0,0);const now=n.getTime(),day=864e5;
