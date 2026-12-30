@@ -8,11 +8,11 @@
 header{background:var(--hd);color:#fff}header .w{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px}
 header h1{margin:0;font-size:19px;font-weight:600}header small{opacity:.85;font-size:12px}
 .hb button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;margin-left:4px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 0}
 nav button{border:1px solid var(--c);background:var(--cd);color:var(--c);border-radius:8px;padding:9px 4px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 nav button.on{background:var(--c);color:#fff}
-@media(min-width:760px){nav{grid-template-columns:repeat(8,1fr)}}
-.t0,nav .t0{--c:#2f6fd0}.t1,nav .t1{--c:#5b6b80}.t2,nav .t2{--c:#1f8f5c}.t3,nav .t3{--c:#5b5fd6}.t4,nav .t4{--c:#0f8f66}.t5,nav .t5{--c:#b8650a}.t6,nav .t6{--c:#8a3fc9}.t7,nav .t7{--c:#0e8f9b}
+@media(min-width:760px){nav{grid-template-columns:repeat(6,1fr)}}
+.t0,nav .t0{--c:#1d4f99}.t1,nav .t1{--c:#3c4a5e}.t2,nav .t2{--c:#135f3b}.t3,nav .t3{--c:#3c40a3}.t4,nav .t4{--c:#0a6347}.t5,nav .t5{--c:#834705}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}@media(min-width:720px){.kp{grid-template-columns:repeat(6,1fr)}}
 .k{background:var(--cd);border:1px solid var(--ln);border-top:3px solid var(--c);border-radius:8px;padding:8px 10px}.k b{display:block;font-size:20px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k span{color:var(--mu);font-size:12px}
 .cd{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:12px;margin-bottom:12px}h2{margin:0 0 8px;font-size:16px;font-weight:600}.cd p{margin:0 0 8px;color:var(--mu);font-size:13.5px}
@@ -30,24 +30,20 @@ th,td{white-space:nowrap}tbody tr:nth-child(even){background:var(--th)}tr.done{o
 td .b{padding:4px 10px;font-size:12.5px}
 .jb{background:var(--cd);border:1px solid var(--ln);border-left:3px solid var(--c);border-radius:8px;padding:10px 12px;display:flex;gap:10px}
 .jb .bd{flex:1;min-width:0}.jt{font-weight:600;font-size:15px}.js{color:var(--mu);font-size:13px}.ac{margin-top:8px;display:flex;gap:6px;align-items:center}
-.tg{display:inline-block;padding:1px 8px;border:1px solid var(--ln);border-radius:99px;font-size:12px;color:var(--mu);white-space:nowrap}.tg.g{border-color:#1f8f5c;color:#1f8f5c;font-weight:600}
 pre{white-space:pre-wrap;background:var(--in);border:1px solid var(--ln);padding:10px;border-radius:6px;margin:6px 0;font:inherit;font-size:13.5px}
 #msg{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--hd);color:#fff;padding:9px 16px;border-radius:8px;display:none;z-index:9;font-size:14px;max-width:92%}
 .src a{display:inline-block;margin:0 14px 6px 0;color:var(--hd);font-weight:600;white-space:nowrap}
-nav button i{font-style:normal;font-size:11.5px;margin-left:4px;opacity:.8}
 @media(min-width:900px){
 header .w,.lay{max-width:none;padding-left:18px;padding-right:18px}
 .lay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
 nav{grid-template-columns:1fr;position:sticky;top:12px;margin:12px 0;padding:10px;background:var(--cd);border:1px solid var(--ln);border-radius:10px}
 nav button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 12px;font-size:14px;border-color:transparent;border-left:3px solid var(--c)}
 main{padding-top:12px}
-.tw{max-height:calc(100vh - 130px);overflow:auto}
 }
 /* darker buttons, visible blue inputs */
 :root,[data-th=sky]{--hd:#1b4a7e;--ib:#2f68ab;--in:#bdd7f7}
 [data-th=mint]{--hd:#185a40;--ib:#2f68ab;--in:#bdd7f7}
 [data-th=navy]{--ib:#6ea8ee;--in:#0d3566}
-.t0,nav .t0{--c:#1d4f99}.t1,nav .t1{--c:#3c4a5e}.t2,nav .t2{--c:#135f3b}.t3,nav .t3{--c:#3c40a3}.t4,nav .t4{--c:#0a6347}.t5,nav .t5{--c:#834705}.t6,nav .t6{--c:#622796}.t7,nav .t7{--c:#08626d}
 input:not([type=checkbox]),textarea,select{border:2px solid var(--ib)}
 input[type=checkbox]{border-color:var(--ib)}
 input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
@@ -59,7 +55,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--ib);outline-offs
 .w{max-width:none}.lay>*,main{min-width:0}
 .tw{overflow:visible;max-height:none}
 table{border:1px solid var(--ln)}th,td{white-space:normal;border:1px solid var(--ln);padding:8px 6px;font-size:13px;vertical-align:top}
-td a.b{background:var(--c);color:#fff}td .b{white-space:nowrap}
+td a.b{background:var(--c);color:#fff}td a.b.o{background:transparent;color:var(--c)}[data-th=navy] td a.b.o{color:#e6edf7}td .b{white-space:nowrap}
 .sb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 td:first-child{white-space:nowrap}
 @media(max-width:1250px){
@@ -69,7 +65,6 @@ td{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;border-width:0
 td::before{content:attr(data-l);color:var(--mu);font-size:12px}td .b,td select{justify-self:start}
 }
 dialog{width:min(520px,92vw);max-height:85vh;overflow:auto;background:var(--cd);color:var(--tx);border:2px solid var(--hd);border-radius:10px;padding:16px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog p{margin:0 0 8px;overflow-wrap:anywhere}dialog small{color:var(--mu)}
-.t8,nav .t8{--c:#9b1c1c}
 nav button,nav button.on{border:2px solid var(--ib)!important;border-radius:8px!important;margin:3px;padding:9px 14px;cursor:pointer}
 nav button:not(.on){background:var(--cd)!important}
 nav button.on{box-shadow:inset 0 -4px 0 var(--c);font-weight:700}
@@ -78,8 +73,8 @@ nav button{flex-wrap:wrap}nav small{display:block;width:100%;font-size:11px;font
 <header><div class="w"><div><h1>Job Dashboard</h1><small>Muhammad Haseeb Mirza</small></div><div class="hb"><button id="rf">Refresh</button><button id="th">Theme</button><button id="cf">Connect</button></div></div></header>
 <div class="w lay"><nav id="nav"></nav><main id="mn"></main></div><div id="msg"></div>
 <script>
-const TABS=[['se','Latest'],['pv','Previous'],['wi','Walk-in'],['ov','Overview'],['gl','World'],['cv','CVs'],['ca','Canada']],MAX=150,DAYS=3,THS=['sky','mint','navy'];
-let D=null,X=null,WI=null,T=localStorage.getItem('jd_tab')||'se',Q='',RM='all',SA=true,WE='all',WF=false,U=localStorage.getItem('jd_url')||'https://script.google.com/macros/s/AKfycbzEA7w0AWlzGfi7WWC6y2fWeLQftbLSLgpgaqeiO0-R-AClmm_3oRIeHAJnhBA9p_DX/exec',K=localStorage.getItem('jd_key')||'';
+const TABS=[['sr','Search'],['se','Latest'],['pv','Previous'],['wi','Walk-in'],['ov','Overview'],['cv','CVs']],MAX=150,DAYS=3,THS=['sky','mint','navy'];
+let D=null,X=null,WI=null,T=localStorage.getItem('jd_tab')||'sr',Q='',RM='all',SA=true,WE='all',WF=false,U=localStorage.getItem('jd_url')||'https://script.google.com/macros/s/AKfycbzEA7w0AWlzGfi7WWC6y2fWeLQftbLSLgpgaqeiO0-R-AClmm_3oRIeHAJnhBA9p_DX/exec',K=localStorage.getItem('jd_key')||'';
 document.documentElement.dataset.th=localStorage.getItem('jd_th2')||'sky';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
@@ -102,48 +97,60 @@ D.easy.forEach(r=>{const k=key(r);easy.set(k,r);if(isTrue(r['Applied?'])||r['Dat
 D.forms.forEach(r=>{const k=key(r);form.set(k,r);if(r['Form Status']==='Submitted'||r['Date Submitted'])done.add(k)});
 D.direct.forEach(r=>{if(/sent|applied/i.test(r.Status||'')||r['Sent Date'])done.add(key(r))});
 const c=new Date();c.setHours(0,0,0,0);c.setDate(c.getDate()-(DAYS-1));
+for(const k in AP)AP[k].s?done.add(k):done.delete(k);
 X={key,first,done,easy,form,cut:c.getTime(),all:[...first.values()].sort((a,b)=>b.d-a.d)}}
-function cur(rows){const seen=new Set();return rows.map(r=>{const k=X.key(r),f=X.first.get(k);return{r,k,d:f?f.d:0}}).filter(o=>{if(seen.has(o.k))return false;seen.add(o.k);return(!o.d||o.d>=X.cut)&&(SA||!X.done.has(o.k))}).sort((a,b)=>b.d-a.d||b.r._row-a.r._row)}
 const lk=(u,t)=>/^https?:/i.test(u||'')?`<a class="b o" href="${E(u)}" target="_blank" rel="noopener">${t||'Open'}</a>`:'';
-const POP=[],dt=(t,f,u)=>{POP.push({t,f,u});return `<button class="b" data-d="${POP.length-1}">See details</button>`};
-const jd=(x,d)=>dt(x['Job Title'],[['Company',x.Company],['Location',x.Location],['Portal',x.Portal],['Apply type',x['Apply Type']],['Posted',sd(x['Posted Date'])],['Date',d?fmt(d):''],['Matched search',x.Keyword],['Contact',x.Contact],['Email',x.Email]],x['Apply Link']);
+const A=[],ST=['','Applied','Applied by email','Applied by form'];let AP={};try{AP=JSON.parse(localStorage.getItem('jd_ap'))||{}}catch(e){}
+const reg=a=>A.push(a)-1,stat=k=>AP[k]?AP[k].s:X.done.has(k)?'Applied':'';
+const sel=i=>`<select data-s="${i}">${ST.map(v=>`<option value="${v}"${v===stat(A[i].k)?' selected':''}>${v||'Not applied'}</option>`).join('')}</select>`;
+const apply=(i,u,em,t)=>(/^https?:/i.test(u||'')?`<a class="b" href="${E(u)}" target="_blank" rel="noopener" data-ap="${i}">Apply</a> `:'')+(/@/.test(em||'')?`<a class="b o" href="mailto:${E(em)}?subject=${encodeURIComponent('Application: '+t)}" data-ap="${i}" data-m="1">Email</a>`:'');
+async function setAp(i,v){const a=A[i];AP[a.k]={s:v,d:today()};try{localStorage.setItem('jd_ap',JSON.stringify(AP))}catch(e){}v?X.done.add(a.k):X.done.delete(a.k);setTimeout(draw,400);
+if(!a.row)return toast('Saved on this device',1500);
+const m=(sheet,row,values)=>api('mark',{sheet,row,values}),d=v?today():'';
+try{if(a.e)await m('Easy Apply',a.e,{'Applied?':!!v,'Date Applied':d});if(a.f)await m('Fill-up Forms',a.f,{'Form Status':v?'Submitted':'Not started','Date Submitted':d});await m('Search',a.row,{Status:v});toast('Saved to sheet',1500)}catch(e){toast('Saved on this device only. Sheet: '+e.message,6000)}}
+document.addEventListener('change',e=>{if(e.target.dataset.s)setAp(+e.target.dataset.s,e.target.value)});
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.ap&&!stat(A[+d.ap].k))setAp(+d.ap,d.m?'Applied by email':'Applied by form')});
+const sreg=o=>reg({k:o.k,row:o.r._row,e:(X.easy.get(o.k)||{})._row,f:(X.form.get(o.k)||{})._row});
+const POP=[],dt=(t,f,u,i)=>{POP.push({t,f,u,i});return `<button class="b" data-d="${POP.length-1}">See details</button>`};
+const jd=(x,d,i)=>dt(x['Job Title'],[['Company',x.Company],['Location',x.Location],['Portal',x.Portal],['Apply type',x['Apply Type']],['Posted',sd(x['Posted Date'])],['Date',d?fmt(d):''],['Matched search',x.Keyword],['Contact',x.Contact],['Email',x.Email]],x['Apply Link'],i);
 function pop(i){const p=POP[i];let m=$('#pop');if(!m){m=document.createElement('dialog');m.id='pop';document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.dataset.x)m.close()}}
-m.innerHTML=`<h2>${E(p.t)}</h2>`+p.f.filter(v=>v[1]&&v[1]!=='N/A').map(v=>`<p><small>${v[0]}</small><br>${E(v[1])}</p>`).join('')+`<div class="ac"><button class="b" data-x="1">Close</button>${lk(p.u,'Apply on website')}</div>`;m.showModal()}
+m.innerHTML=`<h2>${E(p.t)}</h2>`+p.f.filter(v=>v[1]&&v[1]!=='N/A').map(v=>`<p><small>${v[0]}</small><br>${E(v[1])}</p>`).join('')+`<div class="ac"><button class="b" data-x="1">Close</button>${p.i==null?lk(p.u,'Open job'):apply(p.i,p.u,'',p.t)}</div>`;m.showModal()}
 const more=n=>n>MAX?`<p>Showing first ${MAX} of ${n}. Use the filter to narrow down.</p>`:'';
 const saBox=()=>`<label class="ck1"><input type="checkbox" id="sa"${SA?' checked':''}> Show applied</label>`;
 const bindSa=()=>{$('#sa').onchange=e=>{SA=e.target.checked;draw()}};
 const tb=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-function draw(){if(!D||!X)return;if(!TABS.some(t=>t[0]==T))T='se';const i=TABS.findIndex(t=>t[0]==T);document.body.className='t'+i;localStorage.setItem('jd_tab',T);
-const mine=o=>RM=='all'||(RM=='remote')==isRem(o.r),cnt=l=>'total '+l.length+' · applied '+l.filter(o=>X.done.has(o.k)).length,N={se:cnt(X.all.filter(o=>o.d>=X.cut&&mine(o))),pv:cnt(X.all.filter(o=>o.d<X.cut&&mine(o)))};$('#nav').innerHTML=TABS.map((t,j)=>`<button class="t${j}${t[0]==T?' on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[0] in N?`<small>${N[t[0]]}</small>`:''}</button>`).join('');document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()});({ov,se:()=>jobs(false),pv:()=>jobs(true),wi,gl,cv,ca})[T]()}
-function row(o){const x=o.r,done=X.done.has(o.k),e=X.easy.get(o.k),f=X.form.get(o.k);let act='';if(done)act='Yes';else if(e)act=`<button class="b" data-e="${e._row}">Mark applied</button>`;else if(f)act=`<button class="b" data-f="${f._row}">Mark applied</button>`;
-return`<tr class="${done?'done':''}"><td>${o.d?fmt(o.d):'-'}</td><td><b>${E(x['Job Title'])}</b></td><td>${E(x.Company)}</td><td>${E(x.Location)}${isRem(x)?' (Remote)':''}</td><td>${E(x.Portal)}<br><small>${E(x['Apply Type'])}</small></td><td>${E(sd(x['Posted Date']))}</td><td>${E(x.Email).replace('@','<wbr>@')}</td><td>${jd(x,o.d)}</td><td>${act}</td></tr>`}
+function draw(){if(!D||!X)return;if(!TABS.some(t=>t[0]==T))T='sr';A.length=0;const i=TABS.findIndex(t=>t[0]==T);document.body.className='t'+i;localStorage.setItem('jd_tab',T);
+const mine=o=>RM=='all'||(RM=='remote')==isRem(o.r),cnt=l=>'total '+l.length+' · applied '+l.filter(o=>X.done.has(o.k)).length,N={se:cnt(X.all.filter(o=>o.d>=X.cut&&mine(o))),pv:cnt(X.all.filter(o=>o.d<X.cut&&mine(o)))};$('#nav').innerHTML=TABS.map((t,j)=>`<button class="t${j}${t[0]==T?' on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[0] in N?`<small>${N[t[0]]}</small>`:''}</button>`).join('');document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()});({sr,ov,se:()=>jobs(false),pv:()=>jobs(true),wi,cv})[T]()}
+function row(o){const x=o.r,i=sreg(o);
+return`<tr class="${X.done.has(o.k)?'done':''}"><td>${o.d?fmt(o.d):'-'}</td><td><b>${E(x['Job Title'])}</b></td><td>${E(x.Company)}</td><td>${E(x.Location)}${isRem(x)?' (Remote)':''}</td><td>${E(x.Portal)}<br><small>${E(x['Apply Type'])}</small></td><td>${E(sd(x['Posted Date']))}</td><td>${E(x.Email).replace('@','<wbr>@')}</td><td>${jd(x,o.d,i)} ${apply(i,x['Apply Link'],x.Email,x['Job Title'])}</td><td>${sel(i)}</td></tr>`}
 function jobs(old){const from=fmt(X.cut);$('#mn').innerHTML=`<div class="cd"><h2>${old?'Previous jobs (before '+from+')':'Latest jobs ('+from+' to '+today()+')'}</h2><div class="row"><div><label>Filter</label><input id="q" placeholder="Title, company, portal, date" value="${E(Q)}"></div><div><label>Show</label><select id="rm"><option value="uae">UAE jobs (no remote)</option><option value="remote">Remote jobs only</option><option value="all">All</option></select></div></div>${saBox()}${old?'':'<div class="sb"><button class="b" data-go="run">Search new jobs now</button>'+['LinkedIn','Indeed','Bayt','NaukriGulf'].map(p=>`<button class="b o" data-go="${p}">Open ${p}</button>`).join('')+'</div>'}</div><div id="tb"></div>`;$('#rm').value=RM;
 const f=()=>{const q=Q.toLowerCase(),r=X.all.filter(o=>(old?o.d<X.cut:o.d>=X.cut)&&(SA||!X.done.has(o.k))&&(RM=='all'||(RM=='remote')==isRem(o.r))&&(JSON.stringify(o.r)+' '+fmt(o.d)).toLowerCase().includes(q));
-$('#tb').innerHTML=`<p>${r.length} jobs</p>`+tb(['Date','Job title','Company','Location','Portal','Posted','Email','Details','Applied'],r.slice(0,MAX).map(row))+more(r.length);
-document.querySelectorAll('button[data-e]').forEach(b=>b.onclick=()=>markEasy(+b.dataset.e));document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>markForm(+b.dataset.f,'Submitted'))};
+$('#tb').innerHTML=`<p>${r.length} jobs</p>`+tb(['Date','Job title','Company','Location','Portal','Posted','Email','Details','Applied'],r.slice(0,MAX).map(row))+more(r.length);};
 $('#q').oninput=e=>{Q=e.target.value;f()};$('#rm').onchange=e=>{RM=e.target.value;draw()};bindSa();f()}
-const markEasy=row=>run('mark',{sheet:'Easy Apply',row,values:{'Applied?':true,'Date Applied':today()}},'Saving...');
-const markForm=(row,s)=>run('mark',{sheet:'Fill-up Forms',row,values:{'Form Status':s,'Date Submitted':s==='Submitted'?today():''}},'Saving...');
-async function ca(){$('#mn').innerHTML='<div class="cd"><p>Loading...</p></div>';
-let c;try{c=await (await fetch('canada.json?'+Date.now())).json()}catch(e){c={updated:'-',items:[]}}
-if(T!=='ca')return;
-const rows=c.items.map(j=>`<tr><td>${E(j.date)}</td><td>${E(j.cat)}</td><td>${E(j.title)}</td><td>${E(j.company)}</td><td>${E(j.location)}</td><td>${E(j.salary)}</td><td>${dt(j.title,[['Company',j.company],['Location',j.location],['Salary',j.salary],['Posted',j.date],['Education',j.education],['Experience',j.experience],['Duties',j.tasks]],j.link)}</td></tr>`);
-$('#mn').innerHTML=`<div class="cd"><h2>Canada: LMIA jobs open to applicants outside Canada</h2><p>From the government Job Bank. Updated ${E(c.updated)}. Work is in Canada, not remote. Never pay for a job or LMIA.</p></div>`+(rows.length?tb(['Posted','Type','Job title','Company','Location','Salary','Details'],rows):'<div class="cd"><p>No open matches right now.</p></div>')}
-let GL=null,GQ='',GT='',GW='uae';
-const GTAGS={'Accounting':'accounting','Accounts receivable':'accounts receivable','Bookkeeping':'bookkeeping','Data entry':'data entry','Office / admin':'office'};
-async function gl(){$('#mn').innerHTML='<div class="cd"><h2>Worldwide remote jobs</h2><p>Searching...</p></div>';
-if(!GL){const seen=new Map();let ok=0;await Promise.all(Object.entries(GTAGS).map(async([type,tag])=>{try{const d=await (await fetch('https://jobicy.com/api/v2/remote-jobs?count=50&tag='+encodeURIComponent(tag))).json();ok++;(d.jobs||[]).forEach(j=>{if(!seen.has(j.id))seen.set(j.id,{...j,type})})}catch(e){}}));
-if(ok)GL=[...seen.values()].sort((a,b)=>String(b.pubDate).localeCompare(String(a.pubDate)))}
-if(T!=='gl')return;
-if(!GL){$('#mn').innerHTML='<div class="cd"><p>Could not load worldwide jobs. Open this tab again later.</p></div>';return}
-const T0=v=>{const e=document.createElement('textarea');e.innerHTML=String(v||'').replace(/<[^>]+>/g,' ');return e.value};
-$('#mn').innerHTML=`<div class="cd"><h2>Worldwide remote jobs</h2><p>Source: Jobicy. Newest first. Check each job's country rules before applying.</p><div class="row"><div><label>Search</label><input id="gq" placeholder="Title, company, country" value="${E(GQ)}"></div><div><label>Type</label><select id="gt"><option value="">All types</option>${Object.keys(GTAGS).map(k=>`<option>${k}</option>`).join('')}</select></div><div><label>Where</label><select id="gw"><option value="uae">May accept UAE</option><option value="">All countries</option></select></div></div></div><div id="gr"></div>`;
-$('#gt').value=GT;$('#gw').value=GW;
-const f=()=>{const q=GQ.toLowerCase(),r=GL.filter(j=>(!GT||j.type===GT)&&(!GW||/anywhere|worldwide|emea|middle east|emirates/i.test(j.jobGeo||''))&&T0(j.jobTitle+' '+j.companyName+' '+j.jobGeo).toLowerCase().includes(q));
-$('#gr').innerHTML=`<p>${r.length} jobs</p>`+tb(['Date','Type','Job title','Company','Where','Details'],r.slice(0,MAX).map(j=>`<tr><td>${fmt(new Date(String(j.pubDate).replace(' ','T')).getTime())}</td><td>${E(j.type)}</td><td>${E(T0(j.jobTitle))}</td><td>${E(T0(j.companyName))}</td><td>${E(j.jobGeo)}</td><td>${dt(T0(j.jobTitle),[['Company',T0(j.companyName)],['Where',j.jobGeo],['Level',j.jobLevel],['About the job',T0(j.jobExcerpt)],['Full description',T0(j.jobDescription).replace(/\s+/g,' ').slice(0,2500)]],j.url)}</td></tr>`))};
-$('#gq').oninput=e=>{GQ=e.target.value;f()};$('#gt').onchange=e=>{GT=e.target.value;f()};$('#gw').onchange=e=>{GW=e.target.value;f()};f()}
+const RG=['Gulf','Canada','America','Europe','Worldwide','Other'];
+const RX={Gulf:/uae|emirates|dubai|abu dhabi|sharjah|ajman|saudi|riyadh|qatar|doha|kuwait|\boman\b|bahrain|\bgcc\b|middle east|emea/i,Canada:/canada|ontario|toronto|alberta|british columbia|vancouver|quebec/i,America:/\busa?\b|united states|americas|north america|latam|latin america|mexico|brazil/i,Europe:/europe|emea|\buk\b|united kingdom|ireland|germany|france|spain|portugal|netherlands|poland|italy/i,Worldwide:/anywhere|worldwide|global/i};
+const regs=(l,d)=>{const m=Object.keys(RX).filter(k=>RX[k].test(l||''));return m.length?m:[d]};
+const T0=v=>new DOMParser().parseFromString(String(v||''),'text/html').body.textContent;
+let SQ='',SR=null,RT='Gulf',BAD=[],BUSY=false;
+async function find(){BUSY=true;sr();const q=SQ.trim(),w=q.toLowerCase().split(/\s+/).filter(Boolean),has=t=>w.every(x=>t.toLowerCase().includes(x)),enc=encodeURIComponent(q||'accounting'),out=[];BAD=[];
+X.all.forEach(o=>{const x=o.r;if(has([x['Job Title'],x.Company,x.Location,x.Keyword,x.Portal].join(' ')))out.push({o,t:x['Job Title'],c:x.Company,l:x.Location,d:o.d,src:x.Portal,u:x['Apply Link'],em:x.Email,rg:regs(x.Location,isRem(x)?'Worldwide':'Gulf')})});
+const get=async(n,u,f)=>{try{const r=await fetch(u);if(!r.ok)throw 0;f(await r.json())}catch(e){BAD.push(n)}};
+const add=(t,c,l,d,src,u,info,rg,em)=>out.push({t:T0(t),c:T0(c),l,d:d||0,src,u,em,info:T0(info).slice(0,2500),rg:rg||regs(l,'Other')});
+await Promise.all([
+get('Job Bank (Canada)','canada.json?'+Date.now(),j=>j.items.forEach(i=>{if(has([i.title,i.company,i.cat,i.location,i.tasks].join(' ')))add(i.title,i.company,i.location,pd(i.date)||Date.parse(i.date),'Job Bank LMIA',i.link,[i.salary,i.education,i.experience,i.tasks].join(' | '),['Canada'])})),
+get('Jobicy','https://jobicy.com/api/v2/remote-jobs?count=100&tag='+enc,j=>(j.jobs||[]).forEach(i=>add(i.jobTitle,i.companyName,i.jobGeo,Date.parse(String(i.pubDate).replace(' ','T')),'Jobicy',i.url,i.jobDescription))),
+get('Remotive','https://remotive.com/api/remote-jobs?search='+enc,j=>(j.jobs||[]).forEach(i=>add(i.title,i.company_name,i.candidate_required_location,Date.parse(i.publication_date),'Remotive',i.url,i.description))),
+get('Arbeitnow','https://www.arbeitnow.com/api/job-board-api',j=>(j.data||[]).forEach(i=>{if(has([i.title,i.company_name,(i.tags||[]).join(' ')].join(' ')))add(i.title,i.company_name,i.location,i.created_at*1000,'Arbeitnow',i.url,i.description,['Europe'])}))]);
+const seen=new Set();SR=out.filter(j=>{const k=(j.t+'|'+j.c).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');return !seen.has(k)&&seen.add(k)}).sort((a,b)=>b.d-a.d);BUSY=false;if(T==='sr')draw()}
+function portals(){const q=encodeURIComponent(SQ.trim()||'accountant'),li=(c,x='')=>['LinkedIn '+c,`https://www.linkedin.com/jobs/search/?keywords=${q}&location=${encodeURIComponent(c)}${x}`],ind=(c,h)=>['Indeed '+c,`https://${h}.indeed.com/jobs?q=${q}`],g=(SQ.trim()||'accountant').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+return({Gulf:[li('United Arab Emirates'),li('Saudi Arabia'),li('Qatar'),li('Kuwait'),li('Oman'),ind('UAE','ae'),ind('Saudi','sa'),ind('Qatar','qa'),['Bayt',`https://www.bayt.com/en/uae/jobs/${g}-jobs/`],['NaukriGulf',`https://www.naukrigulf.com/${g}-jobs-in-uae`]],Canada:[li('Canada'),ind('Canada','ca'),['Job Bank',`https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=${q}`]],America:[li('United States'),ind('USA','www')],Europe:[li('United Kingdom'),li('Germany'),li('Ireland'),ind('UK','uk'),ind('Germany','de')],Worldwide:[li('Worldwide','&f_WT=2')],Other:[li('Australia'),li('Singapore')]})[RT].map(p=>`<a class="b o" href="${p[1]}" target="_blank" rel="noopener">${p[0]}</a>`).join('')}
+function sr(){A.length=0;const L=(SR||[]).map(j=>({...j,k:j.o?j.o.k:j.u})),l=L.filter(j=>j.rg.includes(RT)&&(SA||!X.done.has(j.k)));
+const rows=l.slice(0,MAX).map(j=>{const i=j.o?sreg(j.o):reg({k:j.k});return`<tr class="${X.done.has(j.k)?'done':''}"><td>${j.d?fmt(j.d):'-'}</td><td><b>${E(j.t)}</b></td><td>${E(j.c)}</td><td>${E(j.l)}</td><td>${E(j.src)}</td><td>${j.o?jd(j.o.r,j.d,i):dt(j.t,[['Company',j.c],['Location',j.l],['Details',j.info]],j.u,i)} ${apply(i,j.u,j.em,j.t)}</td><td>${sel(i)}</td></tr>`});
+$('#mn').innerHTML=`<div class="cd"><h2>Search all jobs</h2><div class="sb"><input id="sq" style="flex:1;width:auto;min-width:180px" placeholder="e.g. accounts receivable, data entry" value="${E(SQ)}"><button class="b" id="sg">Search</button></div>${saBox()}</div>`+(BUSY?'<p>Searching all sources...</p>':!SR?'<p>Type a job and press Search.</p>':`<div class="sb" style="margin-bottom:10px">${RG.map(r=>`<button class="b${r==RT?'':' o'}" data-rt="${r}">${r} (${L.filter(j=>j.rg.includes(r)).length})</button>`).join('')}</div><div class="cd"><p>More ${RT} jobs on the big portals (opens with your search):</p><div class="sb">${portals()}</div></div>`+(BAD.length?`<p>Could not load: ${E(BAD.join(', '))}</p>`:'')+(rows.length?tb(['Date','Job title','Company','Location','Source','Apply','Status'],rows)+more(l.length):'<p>No jobs listed here for this search. Use the portal buttons above.</p>'));
+bindSa();const go=()=>{SQ=$('#sq').value;find()};$('#sg').onclick=go;$('#sq').onkeydown=e=>{if(e.key==='Enter')go()};document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RT=b.dataset.rt;draw()})}
 async function wi(){$('#mn').innerHTML='<div class="cd"><h2>Walk-in interviews</h2><p>Loading...</p></div>';
 if(!WI){try{WI=await (await fetch('walkin.json?'+Date.now())).json()}catch(e){WI={updated:'-',items:[],src:[]}}}
+if(T!=='wi')return;
 const n=new Date();n.setHours(0,0,0,0);const now=n.getTime(),day=864e5;
 const L=WI.items.filter(i=>pd(i.to||i.from)>=now&&(WE=='all'||i.emirate==WE)&&(!WF||i.fit!=='Other')).sort((a,b)=>pd(b.from)-pd(a.from)||pd(b.to||b.from)-pd(a.to||a.from));
 const st=i=>{const f=pd(i.from),t=pd(i.to||i.from);return t==now?'Last day today':f<=now?'Open now':f==now+day?'Tomorrow':'Upcoming'};
@@ -151,17 +158,13 @@ const rows=L.map(i=>`<tr><td>${E(i.from)}</td><td>${E(i.to||i.from)}</td><td>${E
 $('#mn').innerHTML=`<div class="cd"><h2>Walk-in interviews: Dubai, Sharjah, Ajman</h2><p>Open today or later. Ended ones are hidden automatically. List updated ${E(WI.updated)}. Ask Claude to refresh it any day. Always confirm date, time and venue before you go, and never pay anyone for an interview.</p><div class="row"><div><label>Emirate</label><select id="we"><option value="all">Dubai, Sharjah, Ajman</option><option>Dubai</option><option>Sharjah</option><option>Ajman</option></select></div><div><label>&nbsp;</label><label class="ck1"><input type="checkbox" id="wf"${WF?' checked':''}> Accounts, finance and credit only</label></div></div></div>`+(rows.length?`<p>${rows.length} walk-ins</p>`+tb(['From','To','Status','Time','Emirate','Company','Verified','Positions','Venue','Note','Fit for you','Email','Phone','Link'],rows):'<div class="cd"><p>No walk-ins match. Accounts and finance walk-ins are rare: try the live sources below, or untick the filter.</p></div>')+`<div class="cd src"><h2>Live sources (open daily)</h2>${(WI.src||[]).map(s=>`<a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.n)}</a>`).join('')}</div>`;
 $('#we').value=WE;$('#we').onchange=e=>{WE=e.target.value;wi()};$('#wf').onchange=e=>{WF=e.target.checked;wi()}}
 function ov(){const s=D.settings,sent=D.direct.filter(r=>r.Status==='Sent').length,nw=X.all.filter(o=>o.d>=X.cut&&!X.done.has(o.k)).length;$('#mn').innerHTML=`<div class="kp">${[['Latest',nw],['Unique jobs',X.all.length],['Applied',X.done.size],['Emails sent',sent],['Email jobs',D.direct.length],['Last run',sd(s.lastRun)||'-']].map(k=>`<div class="k"><b>${E(k[1])}</b><span>${k[0]}</span></div>`).join('')}</div>
-<div class="cd"><h2>Job Search</h2><label>Keywords (comma separated)</label><textarea id="kw" rows="2">${E(s.keywords)}</textarea><div class="row"><div><label>Location</label><input id="lc" value="${E(s.location)}"></div><div><label>Posted within (days)</label><input id="dy" type="number" value="${E(s.days)}"></div><div><label>Remote only</label><select id="rmo"><option${s.remote=='Yes'?'':' selected'}>No</option><option${s.remote=='Yes'?' selected':''}>Yes</option></select></div></div><p style="margin-top:10px"><button class="b" id="go">Save and run search</button></p><p>Runs automatically every morning between 7 and 8 AM. Last run: ${E(s.lastRun||'-')}</p></div>`;
+<div class="cd"><h2>Job Search</h2><label>Keywords (comma separated)</label><textarea id="kw" rows="2">${E(s.keywords)}</textarea><div class="row"><div><label>Location</label><input id="lc" value="${E(s.location)}"></div><div><label>Posted within (days)</label><input id="dy" type="number" value="${E(s.days)}"></div><div><label>Remote only</label><select id="rmo"><option${s.remote=='Yes'?'':' selected'}>No</option><option${s.remote=='Yes'?' selected':''}>Yes</option></select></div></div><p style="margin-top:10px"><button class="b" id="go">Save and run search</button></p><p>Last run: ${E(s.lastRun||'-')}</p></div>`;
 $('#go').onclick=async()=>{try{toast('Searching all portals... please wait');await api('settings',{keywords:$('#kw').value,location:$('#lc').value,days:$('#dy').value,remote:$('#rmo').value==='Yes'});await run('search',{},'Searching all portals... please wait');T='se';draw()}catch(e){toast('Error: '+e.message,7000)}}}
-function da(){const l=cur(D.direct);$('#mn').innerHTML=`<div class="cd"><h2>Direct Apply (${l.filter(o=>!o.r.Status).length} waiting)</h2><p>Jobs with a recruiter email. "Send selected" sends from Gmail with your CV attached. To send from Hotmail, ask Claude.</p><button class="b o" id="all">Select all</button> <button class="b" id="sd">Send selected</button> ${saBox()}</div>`+tb(['Select','Job','Company','Email','Found','CV','Cover letter','Status','Sent date'],l.slice(0,MAX).map(({r,k,d})=>{const done=X.done.has(k);return`<tr class="${done?'done':''}"><td>${done||r.Status?'':`<input type="checkbox" class="ck" value="${r._row}">`}</td><td><b>${E(r['Job Title'])}</b></td><td>${E(r.Company)}</td><td>${E(r.Email)}</td><td>${d?fmt(d):'-'}</td><td>${E(r['CV Style'])}</td><td>${E(r['Cover Letter'])}</td><td>${E(r.Status)}</td><td>${E(sd(r['Sent Date']))}</td></tr>`}))+more(l.length);
-bindSa();$('#all').onclick=()=>document.querySelectorAll('.ck').forEach(c=>c.checked=true);$('#sd').onclick=()=>{const rows=[...document.querySelectorAll('.ck:checked')].map(c=>+c.value);if(!rows.length)return toast('Tick at least one job',2500);if(confirm('Send '+rows.length+' application email(s) now?'))run('send',{rows},'Sending emails...')}}
-function ea(){const l=cur(D.easy);$('#mn').innerHTML=`<div class="cd"><h2>Easy Apply jobs (${l.length})</h2><p>Open the job in your logged-in browser, apply, then mark it done.</p>${saBox()}</div>`+tb(['Found','Job','Company','Location','Remote','Portal','Link','Applied on','Action'],l.slice(0,MAX).map(({r,k,d})=>{const done=X.done.has(k);return`<tr class="${done?'done':''}"><td>${d?fmt(d):'-'}</td><td><b>${E(r['Job Title'])}</b></td><td>${E(r.Company)}</td><td>${E(r.Location)}</td><td>${isRem({'Job Title':'',Location:r.Location})?'Remote':''}</td><td>${E(r.Portal)}</td><td>${jd(r,d)}</td><td>${E(sd(r['Date Applied']))}</td><td>${done?'':`<button class="b" data-r="${r._row}">Mark applied</button>`}</td></tr>`}))+more(l.length);bindSa();document.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>markEasy(+b.dataset.r))}
-function fo(){const l=cur(D.forms),m=D.me,cp=(n,v)=>`<div><label>${n}</label><input value="${E(v)}" readonly onclick="this.select();navigator.clipboard&&navigator.clipboard.writeText(this.value);toast('Copied',900)"></div>`,S=['Not started','Pre-filled','Reviewed','Submitted'];$('#mn').innerHTML=`<div class="cd"><h2>Your form details</h2><p>Tap a field to copy it.</p><div class="row">${cp('Full name',m.name)}${cp('Email',m.email)}${cp('Phone',m.phone)}</div>${saBox()}</div>`+tb(['Found','Job','Company','Portal','Form','Status'],l.slice(0,MAX).map(({r,k,d})=>`<tr class="${X.done.has(k)?'done':''}"><td>${d?fmt(d):'-'}</td><td><b>${E(r['Job Title'])}</b></td><td>${E(r.Company)}</td><td>${E(r.Portal)}</td><td>${jd(r,d)}</td><td><select data-r="${r._row}">${S.map(s=>`<option${s===r['Form Status']?' selected':''}>${s}</option>`).join('')}</select></td></tr>`))+more(l.length);bindSa();document.querySelectorAll('select[data-r]').forEach(s=>s.onchange=()=>markForm(+s.dataset.r,s.value))}
 function cv(){$('#mn').innerHTML=`<div class="cd"><h2>CV styles</h2>${D.cv.filter(r=>r.Type==='CV Style').map(r=>`<div class="jb" style="margin-bottom:8px"><div class="bd"><div class="jt">${E(r.Name)}</div><div class="js">${E(r['Use for'])}</div><div class="ac">${lk(r['Text / Drive link'],'Open PDF')}</div></div></div>`).join('')}</div><div class="cd"><h2>Cover letters</h2>${D.cv.filter(r=>r.Type==='Cover Letter').map(r=>`<div class="jt">${E(r.Name)}</div><div class="js">${E(r['Use for'])}</div><pre>${E(r['Text / Drive link'])}</pre>`).join('')}<p>Edit the letters in the CV tab of the Google Sheet, then tap Refresh.</p></div>`}
 new MutationObserver(()=>document.querySelectorAll('#mn table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))})).observe($('#mn'),{childList:true,subtree:true});
 $('#mn').addEventListener('click',async e=>{if(e.target.dataset.d){pop(+e.target.dataset.d);return}const p=e.target.dataset.go;if(!p)return;if(p==='run'){e.target.disabled=true;await run('search',{},'Searching all portals... please wait');return}
 const k=(Q.trim()||String(D.settings.keywords||'').split(',')[0].trim()||'accounts receivable'),q=encodeURIComponent(k),g=k.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 window.open({LinkedIn:'https://www.linkedin.com/jobs/search/?keywords='+q+'&location=United%20Arab%20Emirates',Indeed:'https://ae.indeed.com/jobs?q='+q,Bayt:'https://www.bayt.com/en/uae/jobs/'+g+'-jobs/',NaukriGulf:'https://www.naukrigulf.com/'+g+'-jobs-in-uae'}[p],'_blank','noopener')});
 $('#th').onclick=()=>{const n=THS[(THS.indexOf(document.documentElement.dataset.th)+1)%THS.length];document.documentElement.dataset.th=n;localStorage.setItem('jd_th2',n);toast('Theme: '+n,900)};
-$('#rf').onclick=()=>{WI=null;load()};$('#cf').onclick=conn;load();
+$('#rf').onclick=()=>{WI=null;SR=null;load()};$('#cf').onclick=conn;load();
 </script></body></html>
