@@ -120,9 +120,11 @@ document.querySelectorAll('button[data-e]').forEach(b=>b.onclick=()=>markEasy(+b
 $('#q').oninput=e=>{Q=e.target.value;f()};$('#rm').onchange=e=>{RM=e.target.value;draw()};bindSa();f()}
 const markEasy=row=>run('mark',{sheet:'Easy Apply',row,values:{'Applied?':true,'Date Applied':today()}},'Saving...');
 const markForm=(row,s)=>run('mark',{sheet:'Fill-up Forms',row,values:{'Form Status':s,'Date Submitted':s==='Submitted'?today():''}},'Saving...');
-function ca(){const u='https://www.jobbank.gc.ca/jobsearch/jobsearch?fsrc=32&sort=D';
-$('#mn').innerHTML=`<div class="cd"><h2>Canada: LMIA jobs</h2><p>Official Job Bank lists, newest first. Employers here have asked for or received an LMIA.</p><div class="sb">${[['Accounting clerks (AR/AP)','&fn21=14200'],['Bookkeepers','&fn21=12200'],['Data entry','&fn21=14111'],['All LMIA jobs','']].map(v=>lk(u+v[1],v[0])).join('')}</div></div>
-<div class="cd"><h2>Check before you apply</h2><p>The posting must say it accepts candidates <b>with or without a valid Canadian work permit</b>.</p><p>LMIA jobs are worked inside Canada, not remotely.</p><p><b>Never pay</b> anyone for a job offer or an LMIA.</p><p>Many lower-wage jobs in larger cities cannot get an LMIA when local unemployment is 6% or higher.</p></div>`}
+async function ca(){$('#mn').innerHTML='<div class="cd"><p>Loading...</p></div>';
+let c;try{c=await (await fetch('canada.json?'+Date.now())).json()}catch(e){c={updated:'-',items:[]}}
+if(T!=='ca')return;
+const rows=c.items.map(j=>`<tr><td>${E(j.date)}</td><td>${E(j.cat)}</td><td>${E(j.title)}</td><td>${E(j.company)}</td><td>${E(j.location)}</td><td>${E(j.salary)}</td><td>${dt(j.title,[['Company',j.company],['Location',j.location],['Salary',j.salary],['Posted',j.date],['Education',j.education],['Experience',j.experience],['Duties',j.tasks]],j.link)}</td></tr>`);
+$('#mn').innerHTML=`<div class="cd"><h2>Canada: LMIA jobs open to applicants outside Canada</h2><p>From the government Job Bank. Updated ${E(c.updated)}. Work is in Canada, not remote. Never pay for a job or LMIA.</p></div>`+(rows.length?tb(['Posted','Type','Job title','Company','Location','Salary','Details'],rows):'<div class="cd"><p>No open matches right now.</p></div>')}
 async function wi(){$('#mn').innerHTML='<div class="cd"><h2>Walk-in interviews</h2><p>Loading...</p></div>';
 if(!WI){try{WI=await (await fetch('walkin.json?'+Date.now())).json()}catch(e){WI={updated:'-',items:[],src:[]}}}
 const n=new Date();n.setHours(0,0,0,0);const now=n.getTime(),day=864e5;
