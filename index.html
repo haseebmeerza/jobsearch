@@ -163,4 +163,5 @@ new MutationObserver(()=>document.querySelectorAll('#mn table').forEach(t=>{cons
 $('#mn').addEventListener('click',async e=>{if(e.target.dataset.d){pop(+e.target.dataset.d);return}const p=e.target.dataset.go;if(!p)return;if(p==='run'){e.target.disabled=true;await run('search',{},'Searching all portals... please wait');return}});
 $('#th').onclick=()=>{const n=THS[(THS.indexOf(document.documentElement.dataset.th)+1)%THS.length];document.documentElement.dataset.th=n;localStorage.setItem('jd_th2',n);toast('Theme: '+n,900)};
 $('#rf').onclick=()=>{WI=null;SR=null;load()};$('#cf').onclick=conn;load();
-</script></body></html>
+</script><script src="rcip.js"></script>
+</body></html>
