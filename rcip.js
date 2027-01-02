@@ -37,3 +37,4 @@ function go(ids){if(busy||!ids.length)return;const items=R.rows.filter(r=>ids.in
 mn.addEventListener('change',e=>{const n=+e.target.dataset.r;if(n){e.target.checked?S.add(n):S.delete(n);q('#rn').textContent=S.size}});
 mn.addEventListener('click',e=>{const n=+e.target.dataset.one;if(n)go([n])});
 })();
+document.body.appendChild(Object.assign(document.createElement('script'),{src:'desk.js?v=1'}));

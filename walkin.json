@@ -1,29 +1,17 @@
-{
-  "updated": "28/12/2026",
-  "items": [
-    {"from":"28/12/2026","to":"31/12/2026","time":"10:00 AM - 1:00 PM","emirate":"Ajman","company":"Injaaz Facilities Management","roles":"FM Manager","venue":"Injaaz FM LLC, Sheikh Khalifa Bin Zayed Street 3, Al Nuaimia, Ajman","fit":"Other","email":"careers@injaaz.ae","phone":"800 465229","v":false,"link":"https://uaefresher.com/walk-in-interview/injaaz-facilities-management/"},
-    {"from":"25/12/2026","to":"28/12/2026","time":"8:00 AM - 6:00 PM","emirate":"Sharjah","company":"VAYE POLiDEF International Contracting","roles":"Electrical Draftsman","venue":"Nesba Project, Sharjah","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/vaye-polidef-international/"},
-    {"from":"29/12/2026","to":"29/12/2026","time":"10:00 AM - 2:00 PM","emirate":"Dubai","company":"PACT Employment Services","roles":"Relationship Executive - Credit Cards","venue":"Al Karama, Dubai","note":"Banking sales role","fit":"Credit / Banking","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/pact-employment-services/"},
-    {"from":"29/12/2026","to":"30/12/2026","time":"11:00 AM - 4:00 PM","emirate":"Dubai","company":"Al Adheed (Good Hand First Government Services)","roles":"5 positions (see details)","venue":"Al Rigga, Dubai","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/al-adheed/"},
-    {"from":"28/12/2026","to":"28/12/2026","time":"11:00 AM onwards","emirate":"Dubai","company":"Orbit Global Markets","roles":"Marketing Executive","venue":"Business Bay, Dubai","fit":"Other","email":"","phone":"","v":false,"link":"https://uaefresher.com/walk-in-interview/orbit-global-markets/"},
-    {"from":"27/12/2026","to":"28/12/2026","time":"9:00 AM - 2:00 PM","emirate":"Dubai","company":"Dulsco Group","roles":"Forklift and heavy equipment operators, drivers","venue":"Muhaisnah 2 or Dulsco Village, Al Quoz 4","note":"Sources differ on venue, confirm","fit":"Other","email":"","phone":"","v":false,"link":"https://uaefresher.com/walk-in-interview/dulsco-group/"},
-    {"from":"25/12/2026","to":"31/12/2026","time":"3:00 PM - 6:00 PM","emirate":"Dubai","company":"CHOW Restaurant","roles":"2 positions","venue":"Mirdif, Dubai","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/chow-restaurant/"},
-    {"from":"02/01/2027","to":"02/01/2027","time":"10:00 AM - 4:00 PM","emirate":"Dubai","company":"LIFE Pharmacy","roles":"Drivers (two-wheeler, bicycle, four-wheeler)","venue":"LIFE Pharmacy Central Warehouse, Dubai Investment Park 1","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/life-pharmacy/"},
-    {"from":"02/01/2027","to":"04/01/2027","time":"9:00 AM - 2:00 PM","emirate":"Dubai","company":"CUBE Wooden & Internal Design","roles":"12 positions","venue":"Jebel Ali Industrial Area 1, Dubai","fit":"Other","email":"","phone":"","v":false,"link":"https://uaefresher.com/walk-in-interview/cube-wooden/"},
-    {"from":"03/01/2027","to":"03/01/2027","time":"9:00 AM - 2:00 PM","emirate":"Dubai","company":"SOBHA Siniya Island","roles":"Tower crane operators and erectors, riggers","venue":"Sobha Technicians Residence, Jebel Ali 1, Dubai","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/sobha-uaq-properties/"},
-    {"from":"03/01/2027","to":"03/01/2027","time":"2:00 PM - 5:00 PM","emirate":"Dubai","company":"Grand Service Station","roles":"4 positions","venue":"Al Qusais, Dubai","fit":"Other","email":"","phone":"","v":false,"link":"https://uaefresher.com/walk-in-interview/grand-service-station/"},
-    {"from":"04/01/2027","to":"04/01/2027","time":"9:00 AM - 12:00 PM","emirate":"Dubai","company":"NESTO Hypermarket","roles":"17 restaurant and kitchen positions","venue":"Burj Nahar Mall, Al Muteena Street, Deira, Dubai","fit":"Other","email":"","phone":"","v":false,"link":"https://uaefresher.com/walk-in-interview/nesto-group/"},
-    {"from":"04/01/2027","to":"04/01/2027","time":"11:00 AM onwards","emirate":"Dubai","company":"Nexus Gold & Diamonds","roles":"Sales Executive","venue":"Dubai","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/nexus-gold-diamonds/"},
-    {"from":"15/01/2027","to":"15/01/2027","time":"","emirate":"Dubai","company":"Aldar Education","roles":"19 positions (school roles)","venue":"Dubai","fit":"Other","email":"","phone":"","v":true,"link":"https://uaefresher.com/walk-in-interview/aldar-education/"}
-  ],
-  "src": [
-    {"n":"UAE Fresher: Dubai","u":"https://uaefresher.com/walk-in-emirate/dubai/"},
-    {"n":"UAE Fresher: Sharjah","u":"https://uaefresher.com/walk-in-emirate/sharjah/"},
-    {"n":"UAE Fresher: Ajman","u":"https://uaefresher.com/walk-in-emirate/ajman/"},
-    {"n":"DubaiVacancy: walk-in interviews","u":"https://www.dubaivacancy.ae/walk-in-interview/"},
-    {"n":"DubaiVacancy: Sharjah jobs","u":"https://www.dubaivacancy.ae/sharjah/"},
-    {"n":"DubaiVacancy: Ajman jobs","u":"https://www.dubaivacancy.ae/ajman/"},
-    {"n":"Indeed: walk-in accountant jobs","u":"https://ae.indeed.com/Walk-in-Interview,-Accountant-jobs"},
-    {"n":"LinkedIn: walk-in accountant (last 7 days)","u":"https://www.linkedin.com/jobs/search/?keywords=walk%20in%20interview%20accountant&location=United%20Arab%20Emirates&f_TPR=r604800&sortBy=DD"}
-  ]
-}
+{"updated":"02/01/2027","items":[
+{"from":"02/01/2027","to":"02/01/2027","time":"10:00 AM - 4:00 PM","emirate":"Dubai","company":"LIFE Pharmacy","roles":"Drivers","venue":"Central Warehouse, Dubai Investment Park 1","fit":"Other","v":true},
+{"from":"02/01/2027","to":"03/01/2027","time":"9:00 AM - 1:00 PM","emirate":"Dubai","company":"CCECC","roles":"Civil labour, operators, drivers","venue":"Jebel Ali Camp, Dubai","fit":"Other","email":"recruit@ccecc.ae","v":false},
+{"from":"02/01/2027","to":"04/01/2027","time":"9:00 AM - 2:00 PM","emirate":"Dubai","company":"CUBE Wooden & Internal Design","roles":"12 positions","venue":"Jebel Ali Industrial Area 1","fit":"Other","v":false},
+{"from":"03/01/2027","to":"03/01/2027","time":"8:00 AM - 11:00 AM","emirate":"Dubai","company":"Emrill Services","roles":"MEP and civil technicians","venue":"Emrill Main Village, Al Quoz Industrial Area 2","fit":"Other","v":false},
+{"from":"03/01/2027","to":"03/01/2027","time":"9:00 AM onwards","emirate":"Dubai","company":"DNB Construction","roles":"Construction and MEP trades","venue":"PJ60 Dubai South","fit":"Other","phone":"+971 58 909 1747","v":false},
+{"from":"03/01/2027","to":"03/01/2027","time":"9:00 AM - 2:00 PM","emirate":"Dubai","company":"SOBHA Siniya Island","roles":"Crane operators, erectors, riggers","venue":"Sobha Technicians Residence, Jebel Ali 1","fit":"Other","v":false},
+{"from":"04/01/2027","to":"05/01/2027","time":"11:00 AM - 4:00 PM","emirate":"Dubai","company":"Young & Right Accounting & Tax","roles":"Business Development Executive","venue":"Al Moosa Tower 1, Office 807, Sheikh Zayed Road","note":"Accounting firm, sales role","fit":"Other","v":false},
+{"from":"04/01/2027","to":"08/01/2027","time":"10:00 AM - 2:00 PM","emirate":"Dubai","company":"Berkeley Services","roles":"Hotel Supervisor, Coordinator","venue":"Jebel Ali Building, Al Quoz Third","fit":"Other","email":"careers@berkeleyuae.com","v":false},
+{"from":"04/01/2027","to":"06/01/2027","time":"9:30 AM - 12:00 PM","emirate":"Dubai","company":"Al Fajer Facilities Management","roles":"AC, electrical, plumbing, civil technicians","venue":"Al Quoz Industrial Area 3","fit":"Other","email":"careers.affm@gmail.com","v":false},
+{"from":"04/01/2027","to":"04/01/2027","time":"9:00 AM - 1:00 PM","emirate":"Dubai","company":"TopRock Interiors","roles":"AC Technician, Pipe Fitter","venue":"Al Qusais Industrial Area 2","fit":"Other","email":"recruitment@toprockinteriors.com","phone":"+971 50 238 1903","v":false},
+{"from":"04/01/2027","to":"04/01/2027","time":"9:00 AM - 12:00 PM","emirate":"Dubai","company":"NESTO Hypermarket","roles":"Restaurant and kitchen positions","venue":"Burj Nahar Mall, Deira","fit":"Other","v":false},
+{"from":"06/01/2027","to":"06/01/2027","time":"10:00 AM - 1:00 PM","emirate":"Dubai","company":"ORO24 Facilities","roles":"FM Engineer","venue":"ORO24 HQ, Umm Al Sheif","fit":"Other","v":false},
+{"from":"07/01/2027","to":"07/01/2027","time":"9:30 AM registration","emirate":"Dubai","company":"NCC Catering","roles":"Admin Clerk, Logistic Officer, kitchen and service staff","venue":"Grand Excelsior Hotel, Bur Dubai","note":"Male candidates only","fit":"Admin","v":false},
+{"from":"09/01/2027","to":"09/01/2027","time":"2:00 PM - 5:00 PM","emirate":"Dubai","company":"Jaleel Distribution","roles":"Van Salesman","venue":"Ras Al Khor Industrial Area 3","fit":"Other","v":false},
+{"from":"15/01/2027","to":"15/01/2027","time":"","emirate":"Dubai","company":"Aldar Education","roles":"School roles","venue":"Confirm through invitation","fit":"Other","v":false}
+]}
